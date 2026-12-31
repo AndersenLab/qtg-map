@@ -59,6 +59,10 @@ To place the map inside another page, load `qtg-map.css` and `qtg-map.js` and ca
 | `data/reference/` | Gene positions from Ensembl BioMart (Ensembl Genes 116, WBcel235) |
 | `tests/` | Data, validation, and route tests |
 
+## What counts
+
+The causal gene was tested directly, for example by genome editing, transgenic rescue, or a mutant allele. Mapping is not required: a gene picked from sequence data and then tested has the method `candidate`.
+
 ## Differences from the published figure and tables
 
 - *eak-3* and *sqst-5* are drawn at about 11.75 Mb and 1.47 Mb on chromosome III in Figure 1. The annotation puts them at 1.175 Mb and 0.147 Mb. This map uses the annotation.

@@ -1,5 +1,5 @@
 .qtg { --qtg-ink:#101010; --qtg-muted:#5b6068; --qtg-line:#cfd4d9; --qtg-chrom:#d9dce0; --qtg-accent:#0719bc;
-  --qtg-association:#009e73; --qtg-linkage:#cc5a9a; --qtg-BSA:#e08a00;
+  --qtg-association:#009e73; --qtg-linkage:#cc5a9a; --qtg-BSA:#e08a00; --qtg-candidate:#4a5560;
   position:relative; color:var(--qtg-ink); font-size:14px; line-height:1.4; }
 .qtg *, .qtg *::before { box-sizing:border-box; }
 .qtg [hidden] { display:none !important; }

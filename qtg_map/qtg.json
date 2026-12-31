@@ -760,6 +760,32 @@
    ]
   },
   {
+   "gene": "irld-39",
+   "wbgene_id": "WBGene00010415",
+   "chrom": "IV",
+   "start": 16233148,
+   "end": 16236555,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "35727141",
+     "doi": "10.7554/eLife.80204",
+     "citation": "Webster et al. (2022)",
+     "journal": "eLife",
+     "title": "Using population selection and sequencing to characterize natural variation of starvation resistance in Caenorhabditis elegans",
+     "phenotype": "Starvation resistance",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "Start codon variant",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "sti-1",
    "wbgene_id": "WBGene00019983",
    "chrom": "V",
@@ -992,6 +1018,32 @@
    ]
   },
   {
+   "gene": "irld-52",
+   "wbgene_id": "WBGene00012043",
+   "chrom": "V",
+   "start": 15779679,
+   "end": 15781247,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "35727141",
+     "doi": "10.7554/eLife.80204",
+     "citation": "Webster et al. (2022)",
+     "journal": "eLife",
+     "title": "Using population selection and sequencing to characterize natural variation of starvation resistance in Caenorhabditis elegans",
+     "phenotype": "Starvation resistance",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "Frameshift",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "srx-43",
    "wbgene_id": "WBGene00005934",
    "chrom": "V",
@@ -1086,6 +1138,32 @@
      "qtv": "Deletion",
      "origin": "natural",
      "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "dkf-2",
+   "wbgene_id": "WBGene00012019",
+   "chrom": "V",
+   "start": 16747622,
+   "end": 16788441,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "43242422",
+     "doi": "10.1093/g3journal/jkag360",
+     "citation": "Clites et al. (2026)",
+     "journal": "G3",
+     "title": "Natural variation in C. elegans alcohol sensitivity",
+     "phenotype": "Alcohol sensitivity",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
     }
    ]
   },
@@ -1334,6 +1412,32 @@
      "design": "RIAILs - N2 x CB4856",
      "strains": "N2 x CB4856",
      "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "odr-10",
+   "wbgene_id": "WBGene00003856",
+   "chrom": "X",
+   "start": 6864315,
+   "end": 6865939,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "40852036",
+     "doi": "10.17912/micropub.biology.001722",
+     "citation": "Mehraj et al. (2025)",
+     "journal": "microPubl Biol",
+     "title": "A polymorphic inframe deletion in the ODR-10 extracellular loop 2 abolishes diacetyl sensing",
+     "phenotype": "Diacetyl attraction",
+     "methods": [
+      "candidate"
+     ],
+     "design": "Candidate gene",
+     "strains": "DL226",
+     "qtv": "In-frame deletion (30 bp)",
      "origin": "natural",
      "frequency": null
     }

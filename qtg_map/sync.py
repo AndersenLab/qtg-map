@@ -24,7 +24,7 @@ SHEET_GID = {"genes": "1001", "evidence": "1145953043"}
 
 # WBcel235 nuclear chromosome lengths (bp)
 CHROMS = {"I": 15072434, "II": 15279421, "III": 13783801, "IV": 17493829, "V": 20924180, "X": 17718942}
-METHODS = ("association", "linkage", "BSA")
+METHODS = ("association", "linkage", "BSA", "candidate")
 COLUMNS = {
     "genes": "gene wbgene_id chrom start end paralogues notes aliases".split(),
     "evidence": ("gene pmid citation journal title doi phenotype mapping_method experimental_design strains "
@@ -119,7 +119,7 @@ def validate(genes, evidence, by_id):
             err.append(f"evidence: {who} has a missing or malformed DOI")
         m = split(r["mapping_method"])
         if not m or any(v not in METHODS for v in m):
-            err.append(f"evidence: {who} needs a mapping_method of association, linkage, or BSA")
+            err.append(f"evidence: {who} needs a mapping_method of association, linkage, BSA, or candidate")
         if r["allele_origin"] not in ("natural", "laboratory"):
             err.append(f"evidence: {who} needs an allele_origin of natural or laboratory")
         if r["include"].upper() not in ("TRUE", "FALSE"):

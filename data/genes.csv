@@ -44,3 +44,7 @@ hsp-110,WBGene00016250,III,8443910,8446909,,,
 gtnt-1,WBGene00007424,V,10109833,10112287,,,C08B6.3
 tmrl-1,WBGene00007125,V,20469894,20470485,,First gene names differ between the two reports of this element. Positions are those of the N2 alleles; the active element is in XZ1516. Toxin.,sept-1; mll-1; B0250.8
 amrl-1,WBGene00007121,V,20458654,20464486,,"First gene names differ between the two reports of this element. Positions are those of the N2 alleles; the active element is in XZ1516. Antidote, a pseudogene in N2.",zina-1; smll-1; B0250.4
+irld-39,WBGene00010415,IV,16233148,16236555,,,
+irld-52,WBGene00012043,V,15779679,15781247,,,
+dkf-2,WBGene00012019,V,16747622,16788441,,,
+odr-10,WBGene00003856,X,6864315,6865939,,,

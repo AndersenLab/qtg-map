@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var METHODS = [['association', 'Association mapping'], ['linkage', 'Linkage mapping'], ['BSA', 'Bulk segregant analysis']];
+  var METHODS = [['association', 'Association mapping'], ['linkage', 'Linkage mapping'], ['BSA', 'Bulk segregant analysis'], ['candidate', 'Candidate gene']];
   var LABEL = {}; METHODS.forEach(function (m) { LABEL[m[0]] = m[1]; });
   var H = 470, TOP = 14, GAP = 16, FOOT = 34, NARROWEST = 700;
 
@@ -66,7 +66,7 @@
   }
 
   function render(root, data) {
-    var genes = prepare(data), on = { association: true, linkage: true, BSA: true }, query = '', pinned = null, width = 0, BAR = 34;
+    var genes = prepare(data), on = { association: true, linkage: true, BSA: true, candidate: true }, query = '', pinned = null, width = 0, BAR = 34;
     root.textContent = ''; root.classList.add('qtg');
 
     var bar = el('div', { 'class': 'qtg-bar' });
@@ -94,7 +94,7 @@
       });
       if (!pinned || !pinned.show) close();
       count.textContent = (n === genes.length ? n + ' genes.' : n + ' of ' + genes.length + ' genes match.') +
-        ' Bold names have a known causal variant. A split band was mapped by more than one method. Positions: ' + data.assembly + '.';
+        ' Bold names have a known causal variant. A split band was found by more than one method. Candidate genes were picked from sequence data, not mapped. Positions: ' + data.assembly + '.';
     }
 
     function light(g, yes) { [g.label, g.mark].forEach(function (x) { if (x) x.classList.toggle('is-on', yes); });
@@ -115,7 +115,7 @@
       tip.appendChild(el('h4', {}, g.gene));
       tip.appendChild(el('p', { 'class': 'qtg-pos' }, g.chrom + ':' + g.start.toLocaleString('en-US') + '\u2013' + g.end.toLocaleString('en-US') + ' (' + mb(g.mid) + ')'));
       var dl = el('dl');
-      [['Also called', rich(g.aliases.join('; '))], ['Trait', many && pin ? '' : rich(g.traits.join('; '))], ['Mapped by', g.methods.map(function (m) { return LABEL[m]; }).join('; ')],
+      [['Also called', rich(g.aliases.join('; '))], ['Trait', many && pin ? '' : rich(g.traits.join('; '))], ['Found by', g.methods.map(function (m) { return LABEL[m]; }).join('; ')],
        ['Variant', g.qtv.join('; ') || 'Not identified'], ['Allele', g.origin.map(function (o) { return o === 'laboratory' ? 'Laboratory-derived' : 'Natural'; }).join('; ')]]
         .forEach(function (r) { if (!r[1].length) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1])); });
       tip.appendChild(dl);
@@ -218,7 +218,7 @@
         body.appendChild(g.row);
       });
       return el('details', {}, [el('summary', {}, 'Show as a table'), el('div', { 'class': 'qtg-scroll' }, el('table', {}, [
-        el('thead', {}, el('tr', {}, ['Gene', 'Position', 'Trait', 'Mapped by', 'Variant', 'Paper'].map(function (h) { return el('th', { scope: 'col' }, h); }))), body]))]);
+        el('thead', {}, el('tr', {}, ['Gene', 'Position', 'Trait', 'Found by', 'Variant', 'Paper'].map(function (h) { return el('th', { scope: 'col' }, h); }))), body]))]);
     }
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinned) { var l = pinned.label; close(); l.focus(); } });
