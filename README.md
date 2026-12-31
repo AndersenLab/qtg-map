@@ -18,7 +18,7 @@ python -m pytest
 1. Edit the Sheet. A new paper for a known gene is one row in `evidence`. A new gene also needs one row in `genes`, where the name alone is enough: the sync fills in the ID and position. For a name too new for the annotation, also give the WBGene ID.
    Undecided papers wait in the `candidates` tab. The sync does not read that tab.
 2. Run the "Update data" workflow in GitHub Actions, or wait for the 1st of the month. It opens a pull request that shows what changed.
-3. Review and merge.
+3. Review and merge. The "Publish page" workflow then rebuilds the public page.
 
 By hand: `python -m qtg_map.sync --pull`. Without `--pull` it checks the copies in `data/`.
 
@@ -28,6 +28,7 @@ The sync stops, and writes nothing, when a position disagrees with the WBcel235 
 
 - Share the Sheet as "Anyone with the link: Viewer". The workflow has no Google login.
 - In the repository's Settings > Actions > General, allow GitHub Actions to create pull requests.
+- In Settings > Pages, set Source to "GitHub Actions". The page is served at https://andersenlab.github.io/qtg-map/.
 
 ## Add it to CaeNDR
 
