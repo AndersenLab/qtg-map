@@ -135,7 +135,12 @@
     // One paper: go straight to it. Several papers, or touch (which has no hover): show the card.
     function choose(g, touch) {
       if (g.papers.length > 1 || touch) pin(g);
-      else { close(); window.open(doi(g.papers[0]), '_blank', 'noopener'); }
+      else { close(); visit(g.papers[0]); }
+    }
+    // A clicked link, because sandboxed frames block window.open().
+    function visit(p) {
+      var a = document.body.appendChild(el('a', { href: doi(p), target: '_blank', rel: 'noopener', hidden: '' }));
+      a.click(); a.remove();
     }
 
     function draw() {
@@ -185,9 +190,8 @@
           g.label.addEventListener('click', function (e) {
             if (!g.show) { e.preventDefault(); return; }
             var touch = e.pointerType === 'touch';
-            if (one && !touch) return;           // an ordinary link
-            if (e.metaKey || e.ctrlKey) return;
-            e.preventDefault(); pin(g);
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault(); choose(g, touch);
           });
           s.appendChild(g.label);
         });
