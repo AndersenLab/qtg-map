@@ -4,7 +4,7 @@
 {% if qtg_inline %}<style>{{ qtg_inline.css|safe }}</style>
 {% else %}<link rel="stylesheet" href="{{ url_for('qtg_map.static', filename='qtg-map.css') }}">{% endif %}
 {% if not embed %}
-<p class="qtg-lede" style="max-width:70ch; margin:0 0 22px;">Genes shown to cause differences in traits between <em>C. elegans</em> strains. Hover over a band or a name for details, and click to open the paper. Started from <a href="https://doi.org/10.1016/j.tig.2021.06.005">Evans et al. (2021)</a>.</p>
+<p class="qtg-lede" style="max-width:70ch; margin:0 0 22px;">Genes shown to cause differences in traits between <em>C. elegans</em> strains. Hover over a band or a name for details, and click to open the paper. Started from <a href="https://doi.org/10.1016/j.tig.2021.06.005">Evans <em>et al.</em> (2021)</a>.</p>
 {% endif %}
 <div id="qtg-map"></div>
 {% endblock %}

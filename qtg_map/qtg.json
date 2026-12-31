@@ -33,6 +33,7 @@
    "chrom": "I",
    "start": 1709587,
    "end": 1715564,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32093691",
@@ -58,6 +59,7 @@
    "chrom": "I",
    "start": 2342216,
    "end": 2350536,
+   "aliases": [],
    "papers": [
     {
      "pmid": "18187622",
@@ -83,6 +85,7 @@
    "chrom": "I",
    "start": 2352835,
    "end": 2356238,
+   "aliases": [],
    "papers": [
     {
      "pmid": "18187622",
@@ -108,6 +111,7 @@
    "chrom": "I",
    "start": 4185174,
    "end": 4189956,
+   "aliases": [],
    "papers": [
     {
      "pmid": "23589516",
@@ -149,6 +153,7 @@
    "chrom": "I",
    "start": 5349646,
    "end": 5353774,
+   "aliases": [],
    "papers": [
     {
      "pmid": "22235190",
@@ -174,6 +179,7 @@
    "chrom": "I",
    "start": 12387705,
    "end": 12388791,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32857789",
@@ -199,6 +205,7 @@
    "chrom": "I",
    "start": 12759587,
    "end": 12764960,
+   "aliases": [],
    "papers": [
     {
      "pmid": "28751501",
@@ -235,11 +242,40 @@
    ]
   },
   {
+   "gene": "nta-1",
+   "wbgene_id": "WBGene00044811",
+   "chrom": "II",
+   "start": 3742465,
+   "end": 3743814,
+   "aliases": [
+    "F12E12.11"
+   ],
+   "papers": [
+    {
+     "pmid": "38959036",
+     "doi": "10.1073/pnas.2320796121",
+     "citation": "Yang et al. (2024)",
+     "journal": "PNAS",
+     "title": "Glial expression of a steroidogenic enzyme underlies natural variation in hitchhiking behavior",
+     "phenotype": "Nictation",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "plep-1",
    "wbgene_id": "WBGene00021797",
    "chrom": "II",
    "start": 4309635,
    "end": 4312215,
+   "aliases": [],
    "papers": [
     {
      "pmid": "26455306",
@@ -265,6 +301,7 @@
    "chrom": "II",
    "start": 6157144,
    "end": 6161094,
+   "aliases": [],
    "papers": [
     {
      "pmid": "23284308",
@@ -290,6 +327,7 @@
    "chrom": "II",
    "start": 7942602,
    "end": 7945206,
+   "aliases": [],
    "papers": [
     {
      "pmid": "30958264",
@@ -316,6 +354,7 @@
    "chrom": "II",
    "start": 11875148,
    "end": 11880588,
+   "aliases": [],
    "papers": [
     {
      "pmid": "28700616",
@@ -342,6 +381,7 @@
    "chrom": "II",
    "start": 12114971,
    "end": 12130968,
+   "aliases": [],
    "papers": [
     {
      "pmid": "30078564",
@@ -368,6 +408,7 @@
    "chrom": "II",
    "start": 14390713,
    "end": 14407911,
+   "aliases": [],
    "papers": [
     {
      "pmid": "28493873",
@@ -409,6 +450,7 @@
    "chrom": "II",
    "start": 14524173,
    "end": 14525108,
+   "aliases": [],
    "papers": [
     {
      "pmid": "27449056",
@@ -434,6 +476,7 @@
    "chrom": "III",
    "start": 146969,
    "end": 147620,
+   "aliases": [],
    "papers": [
     {
      "pmid": "33175833",
@@ -460,6 +503,7 @@
    "chrom": "III",
    "start": 1175074,
    "end": 1176558,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32888477",
@@ -485,6 +529,7 @@
    "chrom": "III",
    "start": 3537642,
    "end": 3541639,
+   "aliases": [],
    "papers": [
     {
      "pmid": "30372484",
@@ -510,6 +555,7 @@
    "chrom": "III",
    "start": 5682301,
    "end": 5684098,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32092052",
@@ -530,11 +576,38 @@
    ]
   },
   {
+   "gene": "hsp-110",
+   "wbgene_id": "WBGene00016250",
+   "chrom": "III",
+   "start": 8443910,
+   "end": 8446909,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "34059684",
+     "doi": "10.1038/s41467-021-23567-1",
+     "citation": "Koneru et al. (2021)",
+     "journal": "Nat Commun",
+     "title": "Cryptic genetic variation in a heat shock protein modifies the outcome of a mutation affecting epidermal stem cell development in C. elegans",
+     "phenotype": "Genetic perturbation (seam cell number)",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x CB4856",
+     "strains": "N2 egl-18(ga97) x CB4856 egl-18(ga97)",
+     "qtv": "D474del",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "plg-1",
    "wbgene_id": "WBGene00004041",
    "chrom": "III",
    "start": 8852261,
    "end": 8853006,
+   "aliases": [],
    "papers": [
     {
      "pmid": "18633349",
@@ -560,6 +633,7 @@
    "chrom": "III",
    "start": 11115754,
    "end": 11119226,
+   "aliases": [],
    "papers": [
     {
      "pmid": "28495877",
@@ -585,6 +659,7 @@
    "chrom": "III",
    "start": 11131775,
    "end": 11136688,
+   "aliases": [],
    "papers": [
     {
      "pmid": "28495877",
@@ -610,6 +685,7 @@
    "chrom": "IV",
    "start": 6607376,
    "end": 6613353,
+   "aliases": [],
    "papers": [
     {
      "pmid": "24137537",
@@ -635,6 +711,7 @@
    "chrom": "IV",
    "start": 14436445,
    "end": 14444183,
+   "aliases": [],
    "papers": [
     {
      "pmid": "17335351",
@@ -660,6 +737,9 @@
    "chrom": "IV",
    "start": 15570359,
    "end": 16004711,
+   "aliases": [
+    "nict-1"
+   ],
    "papers": [
     {
      "pmid": "28819099",
@@ -685,6 +765,7 @@
    "chrom": "V",
    "start": 773518,
    "end": 774775,
+   "aliases": [],
    "papers": [
     {
      "pmid": "31213597",
@@ -705,11 +786,38 @@
    ]
   },
   {
+   "gene": "lag-2",
+   "wbgene_id": "WBGene00002246",
+   "chrom": "V",
+   "start": 3188343,
+   "end": 3190115,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "37198172",
+     "doi": "10.1038/s41467-023-38527-0",
+     "citation": "Fausett et al. (2023)",
+     "journal": "Nat Commun",
+     "title": "Higher-order epistasis shapes natural variation in germ stem cell niche activity",
+     "phenotype": "Germ stem cell niche activity",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - JU1200 x JU751",
+     "strains": "JU1200 x JU751",
+     "qtv": "Promoter deletion (148 bp)",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "glb-5",
    "wbgene_id": "WBGene00015964",
    "chrom": "V",
    "start": 5558890,
    "end": 5564263,
+   "aliases": [],
    "papers": [
     {
      "pmid": "19285466",
@@ -751,6 +859,7 @@
    "chrom": "V",
    "start": 6633225,
    "end": 6639665,
+   "aliases": [],
    "papers": [
     {
      "pmid": "18674914",
@@ -771,11 +880,40 @@
    ]
   },
   {
+   "gene": "gtnt-1",
+   "wbgene_id": "WBGene00007424",
+   "chrom": "V",
+   "start": 10109833,
+   "end": 10112287,
+   "aliases": [
+    "C08B6.3"
+   ],
+   "papers": [
+    {
+     "pmid": "42606179",
+     "doi": "10.1093/molbev/msag208",
+     "citation": "Richaud et al. (2026)",
+     "journal": "Mol Biol Evol",
+     "title": "Repeated mutation of a GT92 glycosyltransferase gene confers antiviral resistance in two Caenorhabditis species",
+     "phenotype": "Orsay virus sensitivity",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - JU1580 x MY10",
+     "strains": "JU1580 x MY10",
+     "qtv": "P182L",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
    "gene": "mab-23",
    "wbgene_id": "WBGene00003114",
    "chrom": "V",
    "start": 10633058,
    "end": 10635525,
+   "aliases": [],
    "papers": [
     {
      "pmid": "12231628",
@@ -817,6 +955,7 @@
    "chrom": "V",
    "start": 11118766,
    "end": 11119705,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32385045",
@@ -858,6 +997,7 @@
    "chrom": "V",
    "start": 16017971,
    "end": 16020066,
+   "aliases": [],
    "papers": [
     {
      "pmid": "27799655",
@@ -878,11 +1018,41 @@
    ]
   },
   {
+   "gene": "cyp-35D1",
+   "wbgene_id": "WBGene00008829",
+   "chrom": "V",
+   "start": 16069238,
+   "end": 16071318,
+   "aliases": [
+    "F14H3.10"
+   ],
+   "papers": [
+    {
+     "pmid": "39808673",
+     "doi": "10.1371/journal.ppat.1012602",
+     "citation": "Collins et al. (2025)",
+     "journal": "PLoS Pathog",
+     "title": "Naturally occurring variation in a cytochrome P450 modifies thiabendazole responses independently of beta-tubulin",
+     "phenotype": "Drug response (thiabendazole)",
+     "methods": [
+      "association",
+      "linkage"
+     ],
+     "design": "Wild isolates; RIAILs - N2 x CB4856",
+     "strains": "Wild isolates; N2 x CB4856",
+     "qtv": "K267E",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "glc-1",
    "wbgene_id": "WBGene00001591",
    "chrom": "V",
    "start": 16219634,
    "end": 16221917,
+   "aliases": [],
    "papers": [
     {
      "pmid": "22301316",
@@ -925,6 +1095,7 @@
    "chrom": "V",
    "start": 19565382,
    "end": 19606124,
+   "aliases": [],
    "papers": [
     {
      "pmid": "33536214",
@@ -945,11 +1116,104 @@
    ]
   },
   {
+   "gene": "amrl-1",
+   "wbgene_id": "WBGene00007121",
+   "chrom": "V",
+   "start": 20458654,
+   "end": 20464486,
+   "aliases": [
+    "zina-1",
+    "smll-1",
+    "B0250.4"
+   ],
+   "papers": [
+    {
+     "pmid": "42578454",
+     "doi": "10.7554/eLife.106269",
+     "citation": "Zdraljevic et al. (2026)",
+     "journal": "eLife",
+     "title": "Divergent C. elegans toxin alleles are suppressed by distinct mechanisms",
+     "phenotype": "Larval lethality",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - QX1211 x XZ1516",
+     "strains": "QX1211 x XZ1516",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    },
+    {
+     "pmid": "42490680",
+     "doi": "10.1371/journal.pbio.3003563",
+     "citation": "Liu & Zheng (2026)",
+     "journal": "PLoS Biol",
+     "title": "sept-1/zina-1 is an ancient toxin-antidote system in Caenorhabditis elegans",
+     "phenotype": "Larval lethality",
+     "methods": [
+      "linkage"
+     ],
+     "design": "Marker crosses - N2 x XZ1516",
+     "strains": "N2 x XZ1516",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "tmrl-1",
+   "wbgene_id": "WBGene00007125",
+   "chrom": "V",
+   "start": 20469894,
+   "end": 20470485,
+   "aliases": [
+    "sept-1",
+    "mll-1",
+    "B0250.8"
+   ],
+   "papers": [
+    {
+     "pmid": "42578454",
+     "doi": "10.7554/eLife.106269",
+     "citation": "Zdraljevic et al. (2026)",
+     "journal": "eLife",
+     "title": "Divergent C. elegans toxin alleles are suppressed by distinct mechanisms",
+     "phenotype": "Larval lethality",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - QX1211 x XZ1516",
+     "strains": "QX1211 x XZ1516",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    },
+    {
+     "pmid": "42490680",
+     "doi": "10.1371/journal.pbio.3003563",
+     "citation": "Liu & Zheng (2026)",
+     "journal": "PLoS Biol",
+     "title": "sept-1/zina-1 is an ancient toxin-antidote system in Caenorhabditis elegans",
+     "phenotype": "Larval lethality",
+     "methods": [
+      "linkage"
+     ],
+     "design": "Marker crosses - N2 x XZ1516",
+     "strains": "N2 x XZ1516",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "npr-1",
    "wbgene_id": "WBGene00003807",
    "chrom": "X",
    "start": 4767152,
    "end": 4769985,
+   "aliases": [],
    "papers": [
     {
      "pmid": "27066825",
@@ -1055,6 +1319,7 @@
    "chrom": "X",
    "start": 4948049,
    "end": 4955358,
+   "aliases": [],
    "papers": [
     {
      "pmid": "21412235",
@@ -1075,11 +1340,38 @@
    ]
   },
   {
+   "gene": "gap-2",
+   "wbgene_id": "WBGene00001516",
+   "chrom": "X",
+   "start": 9472470,
+   "end": 9516454,
+   "aliases": [],
+   "papers": [
+    {
+     "pmid": "38865452",
+     "doi": "10.1126/sciadv.adk9481",
+     "citation": "Lee et al. (2024)",
+     "journal": "Sci Adv",
+     "title": "Genetic variants that modify neuroendocrine gene expression and foraging behavior of C. elegans",
+     "phenotype": "Gene expression (daf-7 in ASJ neurons); foraging",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x MY18",
+     "strains": "N2 x MY18",
+     "qtv": "S64T; S11L",
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
    "gene": "col-182",
    "wbgene_id": "WBGene00000755",
    "chrom": "X",
    "start": 12636153,
    "end": 12637056,
+   "aliases": [],
    "papers": [
     {
      "pmid": "32423919",
@@ -1105,6 +1397,7 @@
    "chrom": "X",
    "start": 14229668,
    "end": 14234466,
+   "aliases": [],
    "papers": [
     {
      "pmid": "21849976",
@@ -1130,6 +1423,7 @@
    "chrom": "X",
    "start": 14233944,
    "end": 14235032,
+   "aliases": [],
    "papers": [
     {
      "pmid": "31548647",

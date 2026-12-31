@@ -70,6 +70,12 @@ def test_failed_run_leaves_files_alone(tmp_path, monkeypatch):
     assert p.read_text() == before and not (tmp_path / "qtg_map/qtg.json").exists()
 
 
+def test_new_name_for_a_sequence_name_is_allowed(tables):
+    genes, evidence, by_id, _ = tables
+    assert by_id[row(genes, "gtnt-1")["wbgene_id"]]["symbol"] == "C08B6.3"
+    assert sync.validate(genes, evidence, by_id) == []
+
+
 def test_private_sheet_and_checkbox_rows():
     with pytest.raises(sync.SheetError, match="not readable by link"):
         sync.parse("<!DOCTYPE html><html>", "genes")

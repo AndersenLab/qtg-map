@@ -12,7 +12,8 @@
 .qtg-find { flex:1 1 200px; max-width:300px; min-height:34px; margin-left:auto; padding:4px 10px; border:1px solid #8b929a; border-radius:6px;
   background:#fff; color:inherit; font:inherit; font-size:16px; }
 .qtg-plot { position:relative; }
-.qtg svg { display:block; width:100%; overflow:visible; }
+.qtg-slide { overflow-x:auto; overflow-y:hidden; }
+.qtg svg { display:block; max-width:none; }
 .qtg svg text { font-family:inherit; fill:var(--qtg-ink); }
 .qtg-axis text, .qtg-axis-title { fill:var(--qtg-muted) !important; font-size:12px; }
 .qtg-axis line { stroke:#eceef0; }
@@ -44,6 +45,7 @@
 .qtg-tip dt { color:var(--qtg-muted); font-weight:400; }
 .qtg-tip dd { margin:0; overflow-wrap:anywhere; }
 .qtg-tip ul { list-style:none; margin:0; padding:8px 0 0; border-top:1px solid #eceef0; }
+.qtg-tip li b { font-weight:400; }
 .qtg-tip li + li { margin-top:6px; }
 .qtg-tip a { color:var(--qtg-accent); text-decoration:underline; }
 .qtg-tip li > span { display:block; color:var(--qtg-muted); font-size:13px; }

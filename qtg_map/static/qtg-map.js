@@ -7,7 +7,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var METHODS = [['association', 'Association mapping'], ['linkage', 'Linkage mapping'], ['BSA', 'Bulk segregant analysis']];
   var LABEL = {}; METHODS.forEach(function (m) { LABEL[m[0]] = m[1]; });
-  var H = 470, TOP = 14, BAR = 34, GAP = 16, FOOT = 34;
+  var H = 470, TOP = 14, GAP = 16, FOOT = 34, NARROWEST = 700;
 
   // Sheet text only ever enters the page as text nodes or attributes, never as HTML.
   function put(node, attrs, kids) {
@@ -25,6 +25,10 @@
       if (/^\(/.test(t)) return el('span', {}, ['(', el('em', {}, t.slice(1, -1)), ')']);
       return /^(Caenorhabditis elegans|C\. elegans|[a-z]{3,4}-\d+)$/.test(t) ? el('em', {}, t) : t;
     });
+  }
+  function cite(text) {
+    var i = text.indexOf('et al.');
+    return i < 0 ? [text] : [text.slice(0, i), el('em', {}, 'et al.'), text.slice(i + 6)];
   }
   function mb(x) { return (x / 1e6).toFixed(2) + ' Mb'; }
 
@@ -52,17 +56,17 @@
       var all = function (k) { return uniq([].concat.apply([], g.papers.map(function (p) { return p[k]; }))); };
       var traits = uniq([].concat.apply([], g.papers.map(function (p) { return p.phenotype.split(/\s*;\s*/); })).map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }));
       var o = {
-        gene: g.gene, id: g.wbgene_id, chrom: g.chrom, start: g.start, end: g.end, mid: (g.start + g.end) / 2, papers: g.papers,
+        gene: g.gene, id: g.wbgene_id, chrom: g.chrom, start: g.start, end: g.end, mid: (g.start + g.end) / 2, papers: g.papers, aliases: g.aliases || [],
         traits: traits, qtv: all('qtv'), origin: all('origin'), strains: all('strains'),
         methods: METHODS.map(function (m) { return m[0]; }).filter(function (m) { return all('methods').indexOf(m) > -1; })
       };
-      o.text = [o.gene, o.id, o.chrom].concat(o.traits, o.qtv, o.strains, g.papers.map(function (p) { return p.citation; })).join(' ').toLowerCase();
+      o.text = [o.gene, o.id, o.chrom].concat(o.aliases, o.traits, o.qtv, o.strains, g.papers.map(function (p) { return p.citation; })).join(' ').toLowerCase();
       return o;
     });
   }
 
   function render(root, data) {
-    var genes = prepare(data), on = { association: true, linkage: true, BSA: true }, query = '', pinned = null, width = 0;
+    var genes = prepare(data), on = { association: true, linkage: true, BSA: true }, query = '', pinned = null, width = 0, BAR = 34;
     root.textContent = ''; root.classList.add('qtg');
 
     var bar = el('div', { 'class': 'qtg-bar' });
@@ -74,8 +78,9 @@
     var find = el('input', { type: 'search', 'class': 'qtg-find', placeholder: 'Find a gene or trait', 'aria-label': 'Find a gene or trait' });
     find.addEventListener('input', function () { query = find.value.trim().toLowerCase(); filter(); });
     bar.appendChild(find);
-    var plot = el('div', { 'class': 'qtg-plot' }), tip = el('div', { 'class': 'qtg-tip', hidden: '' });
+    var plot = el('div', { 'class': 'qtg-plot' }), slide = el('div', { 'class': 'qtg-slide' }), tip = el('div', { 'class': 'qtg-tip', hidden: '' });
     var count = el('p', { 'class': 'qtg-note', 'aria-live': 'polite' });
+    plot.appendChild(slide); plot.appendChild(tip); slide.addEventListener('scroll', function () { if (!tip.hidden) close(); });
     root.appendChild(bar); root.appendChild(plot); root.appendChild(count); root.appendChild(table());
 
     function visible(g) { return g.methods.some(function (m) { return on[m]; }) && (!query || g.text.indexOf(query) > -1); }
@@ -110,17 +115,17 @@
       tip.appendChild(el('h4', {}, g.gene));
       tip.appendChild(el('p', { 'class': 'qtg-pos' }, g.chrom + ':' + g.start.toLocaleString('en-US') + '\u2013' + g.end.toLocaleString('en-US') + ' (' + mb(g.mid) + ')'));
       var dl = el('dl');
-      [['Trait', many && pin ? '' : rich(g.traits.join('; '))], ['Mapped by', g.methods.map(function (m) { return LABEL[m]; }).join('; ')],
+      [['Also called', rich(g.aliases.join('; '))], ['Trait', many && pin ? '' : rich(g.traits.join('; '))], ['Mapped by', g.methods.map(function (m) { return LABEL[m]; }).join('; ')],
        ['Variant', g.qtv.join('; ') || 'Not identified'], ['Allele', g.origin.map(function (o) { return o === 'laboratory' ? 'Laboratory-derived' : 'Natural'; }).join('; ')]]
         .forEach(function (r) { if (!r[1].length) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1])); });
       tip.appendChild(dl);
       tip.appendChild(el('ul', {}, g.papers.map(function (p) {
-        return el('li', {}, [pin ? el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, p.citation) : p.citation, el('span', {}, [p.journal].concat(pin ? ['. '].concat(rich(many ? p.phenotype.charAt(0).toUpperCase() + p.phenotype.slice(1) : p.title)) : []))]);
+        return el('li', {}, [pin ? el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, cite(p.citation)) : el('b', {}, cite(p.citation)), el('span', {}, [p.journal].concat(pin ? ['. '].concat(rich(many ? p.phenotype.charAt(0).toUpperCase() + p.phenotype.slice(1) : p.title)) : []))]);
       })));
       if (!pin) tip.appendChild(el('p', { 'class': 'qtg-hint' }, g.papers.length > 1 ? 'Click to choose from ' + g.papers.length + ' papers' : 'Click to open the paper'));
       tip.hidden = false;
-      var w = plot.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
-      var left = g.x + BAR + 12; if (left + tw > w) left = g.x - 12 - tw; if (left < 0) left = Math.max(0, Math.min(w - tw, g.x + BAR / 2 - tw / 2));
+      var w = plot.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight, gx = g.x - slide.scrollLeft;
+      var left = gx + BAR + 12; if (left + tw > w) left = gx - 12 - tw; if (left < 0) left = Math.max(0, Math.min(w - tw, gx + BAR / 2 - tw / 2));
       tip.style.left = left + 'px';
       tip.style.top = Math.max(0, Math.min(plot.clientHeight - th, g.y - 30)) + 'px';
     }
@@ -135,23 +140,23 @@
 
     function draw() {
       width = plot.clientWidth; if (!width) return;
-      var cols = width >= 820 ? 6 : width >= 460 ? 3 : 2, axis = 46, cw = (width - axis) / cols, rows = Math.ceil(data.chromosomes.length / cols);
-      var rowH = TOP + H + FOOT, longest = Math.max.apply(null, data.chromosomes.map(function (c) { return c.length; }));
-      var s = svg('svg', { viewBox: '0 0 ' + width + ' ' + rowH * rows, height: rowH * rows, role: 'group', 'aria-label': 'Validated quantitative trait genes on the C. elegans chromosomes' });
+      // Always one row. Narrow screens get slimmer bands, then sideways scrolling.
+      var full = Math.max(width, NARROWEST), tight = full < 860, axis = tight ? 40 : 46, lead = tight ? 15 : 22;
+      BAR = tight ? 24 : 34;
+      var cw = (full - axis) / data.chromosomes.length, height = TOP + H + FOOT;
+      var longest = Math.max.apply(null, data.chromosomes.map(function (c) { return c.length; })), base = TOP + H;
+      var s = svg('svg', { viewBox: '0 0 ' + full + ' ' + height, height: height, style: 'width:' + full + 'px', role: 'group', 'aria-label': 'Validated quantitative trait genes on the C. elegans chromosomes' });
       pinned = null; tip.hidden = true;
-      for (var r = 0; r < rows; r++) {
-        var a = svg('g', { 'class': 'qtg-axis', 'aria-hidden': 'true' });
-        for (var t = 0; t <= 20; t += 5) {
-          var ty = r * rowH + TOP + H - t * 1e6 / longest * H;
-          a.appendChild(svg('line', { x1: axis - 6, x2: width, y1: ty, y2: ty }));
-          a.appendChild(svg('text', { x: axis - 10, y: ty + 4, 'text-anchor': 'end' }, String(t)));
-        }
-        var ay = r * rowH + TOP + H / 2;
-        a.appendChild(svg('text', { 'class': 'qtg-axis-title', x: 0, y: 0, transform: 'translate(11 ' + ay + ') rotate(-90)', 'text-anchor': 'middle' }, 'Position (Mb)'));
-        s.appendChild(a);
+      var a = svg('g', { 'class': 'qtg-axis', 'aria-hidden': 'true' });
+      for (var t = 0; t <= 20; t += 5) {
+        var ty = base - t * 1e6 / longest * H;
+        a.appendChild(svg('line', { x1: axis - 6, x2: full, y1: ty, y2: ty }));
+        a.appendChild(svg('text', { x: axis - 10, y: ty + 4, 'text-anchor': 'end' }, String(t)));
       }
+      a.appendChild(svg('text', { 'class': 'qtg-axis-title', x: 0, y: 0, transform: 'translate(11 ' + (TOP + H / 2) + ') rotate(-90)', 'text-anchor': 'middle' }, 'Position (Mb)'));
+      s.appendChild(a);
       data.chromosomes.forEach(function (c, i) {
-        var row = Math.floor(i / cols), base = row * rowH + TOP + H, x = axis + (i % cols + 1) * cw - BAR - 6, h = c.length / longest * H;
+        var x = axis + (i + 1) * cw - BAR - 4, h = c.length / longest * H;
         var mine = genes.filter(function (g) { return g.chrom === c.chrom; }).sort(function (p, q) { return q.mid - p.mid; });
         s.appendChild(svg('rect', { 'class': 'qtg-body', x: x, y: base - h, width: BAR, height: h, rx: 9 }));
         s.appendChild(svg('text', { 'class': 'qtg-name', x: x + BAR / 2, y: base + 22 }, c.chrom));
@@ -165,12 +170,12 @@
           }));
           g.mark.appendChild(svg('rect', { 'class': 'qtg-ring', x: x - 1, y: y0 - 1, width: BAR + 2, height: bh + 2 }));
           if (g.methods.length > 1) marks.appendChild(g.mark); else marks.insertBefore(g.mark, marks.firstChild);
-          var tx = x - 22, one = g.papers.length === 1, tw = g.gene.length * 7.6 + 10;
+          var tx = x - lead, one = g.papers.length === 1, tw = g.gene.length * 7.6 + 10;
           g.label = svg('a', { 'class': 'qtg-gene' + (g.qtv.length ? ' has-qtv' : ''), href: doi(g.papers[0]), target: '_blank', rel: 'noopener',
             'aria-label': g.gene + ', chromosome ' + c.chrom + ', ' + mb(g.mid) + ', ' + g.traits.join(', ') + '. ' + (one ? 'Opens ' + g.papers[0].citation : g.papers.length + ' papers') }, [
             svg('rect', { 'class': 'qtg-pad', x: tx - tw + 4, y: ys[j] - GAP / 2, width: tw + 14, height: GAP, rx: 3 }),
             svg('text', { x: tx, y: ys[j] + 4.5 }, g.gene),
-            svg('path', { d: 'M' + (tx + 3) + ' ' + ys[j] + 'H' + (tx + 7) + 'L' + (x - 3) + ' ' + g.y + 'H' + x })]);
+            svg('path', { d: 'M' + (tx + 3) + ' ' + ys[j] + 'H' + (tx + (tight ? 5 : 7)) + 'L' + (x - 3) + ' ' + g.y + 'H' + x })]);
           if (!one) g.label.setAttribute('role', 'button');
           g.label.addEventListener('pointerenter', function (e) { if (g.show && e.pointerType !== 'touch') hover(g); });
           g.label.addEventListener('pointerleave', function () { hover(null); });
@@ -201,7 +206,7 @@
         hit.addEventListener('click', function (e) { var g = near(e); if (g) { e.stopPropagation(); choose(g, e.pointerType === 'touch'); } });
         s.appendChild(hit);
       });
-      plot.textContent = ''; plot.appendChild(s); plot.appendChild(tip); filter();
+      slide.textContent = ''; slide.appendChild(s); filter();
     }
 
     function table() {
@@ -209,7 +214,7 @@
       genes.forEach(function (g) {
         g.row = el('tr', {}, [el('td', {}, g.gene), el('td', {}, g.chrom + ', ' + mb(g.mid)), el('td', {}, g.traits.join('; ')),
           el('td', {}, g.methods.map(function (m) { return LABEL[m]; }).join('; ')), el('td', {}, g.qtv.join('; ') || 'Not identified'),
-          el('td', {}, [].concat.apply([], g.papers.map(function (p, i) { return (i ? [el('br')] : []).concat(el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, p.citation)); })))]);
+          el('td', {}, [].concat.apply([], g.papers.map(function (p, i) { return (i ? [el('br')] : []).concat(el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, cite(p.citation))); })))]);
         body.appendChild(g.row);
       });
       return el('details', {}, [el('summary', {}, 'Show as a table'), el('div', { 'class': 'qtg-scroll' }, el('table', {}, [

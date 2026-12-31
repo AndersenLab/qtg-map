@@ -26,7 +26,7 @@ SHEET_GID = {"genes": "1001", "evidence": "1145953043"}
 CHROMS = {"I": 15072434, "II": 15279421, "III": 13783801, "IV": 17493829, "V": 20924180, "X": 17718942}
 METHODS = ("association", "linkage", "BSA")
 COLUMNS = {
-    "genes": "gene wbgene_id chrom start end paralogues notes".split(),
+    "genes": "gene wbgene_id chrom start end paralogues notes aliases".split(),
     "evidence": ("gene pmid citation journal title doi phenotype mapping_method experimental_design strains "
                  "qtv allele_origin allele_frequency pleiotropy include source notes").split(),
 }
@@ -99,7 +99,8 @@ def validate(genes, evidence, by_id):
             if not ref:
                 err.append(f"genes: {who} has a WBGene ID that is not in the annotation ({g['wbgene_id']})")
                 continue
-            if ref["symbol"] and ref["symbol"] != g["gene"]:
+            # A new gene name can still be a sequence name, such as C08B6.3, in the annotation.
+            if re.fullmatch(r"[a-z]{3,4}-\d+\S*", ref["symbol"]) and ref["symbol"] != g["gene"]:
                 err.append(f"genes: {who} does not match {g['wbgene_id']}, which is {ref['symbol']}")
             # Catches a slipped digit, such as 11.75 Mb typed for 1.175 Mb.
             if (g["chrom"], g["start"], g["end"]) != (ref["chrom"], ref["start"], ref["end"]):
@@ -147,7 +148,7 @@ def to_json(genes, evidence):
         "assembly": "WBcel235",
         "chromosomes": [{"chrom": c, "length": n} for c, n in CHROMS.items()],
         "genes": [{"gene": g["gene"], "wbgene_id": g["wbgene_id"] or None, "chrom": g["chrom"],
-                   "start": int(g["start"]), "end": int(g["end"]), "papers": papers[g["gene"]]} for g in shown],
+                   "start": int(g["start"]), "end": int(g["end"]), "aliases": split(g["aliases"]), "papers": papers[g["gene"]]} for g in shown],
     }
 
 
