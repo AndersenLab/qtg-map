@@ -81,7 +81,7 @@
     var plot = el('div', { 'class': 'qtg-plot' }), slide = el('div', { 'class': 'qtg-slide' }), tip = el('div', { 'class': 'qtg-tip', hidden: '' });
     var count = el('p', { 'class': 'qtg-note', 'aria-live': 'polite' });
     plot.appendChild(slide); plot.appendChild(tip); slide.addEventListener('scroll', function () { if (!tip.hidden) close(); });
-    root.appendChild(bar); root.appendChild(plot); root.appendChild(count); root.appendChild(table());
+    root.appendChild(count); root.appendChild(bar); root.appendChild(plot); root.appendChild(table());
 
     function visible(g) { return g.methods.some(function (m) { return on[m]; }) && (!query || g.text.indexOf(query) > -1); }
     function filter() {
@@ -93,7 +93,7 @@
         if (g.label) g.label.setAttribute('tabindex', g.show ? 0 : -1);
       });
       if (!pinned || !pinned.show) close();
-      count.textContent = (n === genes.length ? n + ' genes.' : n + ' of ' + genes.length + ' genes match.') +
+      count.textContent = 'Showing ' + n + ' of ' + genes.length + ' genes.' +
         ' Bold names have a known causal variant. A split band was found by more than one method. Candidate genes were picked from sequence data, not mapped. Positions: ' + data.assembly + '.';
     }
 
@@ -120,7 +120,7 @@
         .forEach(function (r) { if (!r[1].length) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1])); });
       tip.appendChild(dl);
       tip.appendChild(el('ul', {}, g.papers.map(function (p) {
-        return el('li', {}, [pin ? el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, cite(p.citation)) : el('b', {}, cite(p.citation)), el('span', {}, [p.journal].concat(pin ? ['. '].concat(rich(many ? p.phenotype.charAt(0).toUpperCase() + p.phenotype.slice(1) : p.title)) : []))]);
+        return el('li', {}, [pin ? el('a', { href: doi(p), target: '_blank', rel: 'noopener' }, cite(p.citation)) : el('b', {}, cite(p.citation)), el('span', {}, [el('em', {}, p.journal)].concat(pin ? ['. '].concat(rich(many ? p.phenotype.charAt(0).toUpperCase() + p.phenotype.slice(1) : p.title)) : []))]);
       })));
       if (!pin) tip.appendChild(el('p', { 'class': 'qtg-hint' }, g.papers.length > 1 ? 'Click to choose from ' + g.papers.length + ' papers' : 'Click to open the paper'));
       tip.hidden = false;
