@@ -1,0 +1,86 @@
+import copy
+import csv
+from pathlib import Path
+
+import pytest
+
+from app import app
+from qtg_map import load_data, sync
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def tables():
+    by_id, by_symbol = sync.read_annotation()
+    t = {k: sync.parse((ROOT / f"data/{k}.csv").read_text(encoding="utf-8"), k) for k in sync.COLUMNS}
+    return t["genes"], t["evidence"], by_id, by_symbol
+
+
+def row(rows, gene):
+    return next(r for r in rows if r["gene"] == gene)
+
+
+def test_seed_matches_the_review(tables):
+    genes, evidence, by_id, _ = tables
+    review = [r for r in evidence if r["source"].startswith("Evans et al. (2021)")]
+    assert len({r["gene"] for r in review}) == 37
+    assert len({r["gene"] for r in review if r["qtv"]}) == 24
+    assert sync.validate(genes, evidence, by_id) == []
+
+
+def test_committed_json_is_current(tables):
+    genes, evidence, *_ = tables
+    assert sync.to_json(genes, evidence) == load_data()
+
+
+def test_new_gene_needs_only_a_name(tables):
+    *_, by_id, by_symbol = tables
+    g = dict.fromkeys(sync.COLUMNS["genes"], "") | {"gene": "unc-119"}
+    sync.fill([g], by_id, by_symbol)
+    assert g["chrom"] == "III" and g["wbgene_id"].startswith("WBGene")
+
+
+@pytest.mark.parametrize("tab,gene,change,message", [
+    ("genes", "eak-3", {"start": "11750740", "end": "11765580"}, "annotation has III:1175074"),
+    ("genes", "ben-1", {"wbgene_id": "WBGene00003807"}, "which is npr-1"),
+    ("genes", "ben-1", {"chrom": "Y"}, "no usable chromosome"),
+    ("genes", "piRNA", {"end": "99999999"}, "off the chromosome"),
+    ("evidence", "ben-1", {"doi": "https://doi.org/10.1/x"}, "malformed DOI"),
+    ("evidence", "ben-1", {"mapping_method": "GWAS"}, "mapping_method"),
+    ("evidence", "ben-1", {"gene": "ben-2"}, "not in the genes tab"),
+    ("evidence", "ben-1", {"include": ""}, "include"),
+])
+def test_typos_are_caught(tables, tab, gene, change, message):
+    genes, evidence, by_id, _ = copy.deepcopy(tables[:2]) + tables[2:]
+    row({"genes": genes, "evidence": evidence}[tab], gene).update(change)
+    assert any(message in e for e in sync.validate(genes, evidence, by_id))
+
+
+def test_failed_run_leaves_files_alone(tmp_path, monkeypatch):
+    for d in ("data/reference", "qtg_map"):
+        (tmp_path / d).mkdir(parents=True)
+    for f in ("data/genes.csv", "data/evidence.csv", "data/reference/wbcel235_ensembl116_genes.tsv.gz"):
+        (tmp_path / f).write_bytes((ROOT / f).read_bytes())
+    p = tmp_path / "data/genes.csv"
+    p.write_text(p.read_text().replace(",1175074,", ",11750740,"))
+    before = p.read_text()
+    monkeypatch.setattr(sync, "ROOT", tmp_path)
+    assert sync.main([]) == 1
+    assert p.read_text() == before and not (tmp_path / "qtg_map/qtg.json").exists()
+
+
+def test_private_sheet_and_checkbox_rows():
+    with pytest.raises(sync.SheetError, match="not readable by link"):
+        sync.parse("<!DOCTYPE html><html>", "genes")
+    head = ",".join(sync.COLUMNS["evidence"])
+    blank = ",".join("FALSE" if c == "include" else "" for c in sync.COLUMNS["evidence"])
+    assert sync.parse(f"{head}\n{blank}\n", "evidence") == []
+
+
+def test_routes():
+    c = app.test_client()
+    assert b"QtgMap.render" in c.get("/tools/qtg-map/").data
+    assert b"<h1>" not in c.get("/tools/qtg-map/embed").data
+    assert len(c.get("/tools/qtg-map/data.json").json["genes"]) == len(load_data()["genes"])
+    assert c.get("/tools/qtg-map/static/qtg-map.js").status_code == 200

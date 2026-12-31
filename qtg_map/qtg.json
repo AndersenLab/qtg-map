@@ -1,0 +1,1169 @@
+{
+ "assembly": "WBcel235",
+ "chromosomes": [
+  {
+   "chrom": "I",
+   "length": 15072434
+  },
+  {
+   "chrom": "II",
+   "length": 15279421
+  },
+  {
+   "chrom": "III",
+   "length": 13783801
+  },
+  {
+   "chrom": "IV",
+   "length": 17493829
+  },
+  {
+   "chrom": "V",
+   "length": 20924180
+  },
+  {
+   "chrom": "X",
+   "length": 17718942
+  }
+ ],
+ "genes": [
+  {
+   "gene": "atg-5",
+   "wbgene_id": "WBGene00022152",
+   "chrom": "I",
+   "start": 1709587,
+   "end": 1715564,
+   "papers": [
+    {
+     "pmid": "32093691",
+     "doi": "10.1186/s12915-020-0750-5",
+     "citation": "Alexander-Floyd et al. (2020)",
+     "journal": "BMC Biol",
+     "title": "Unexpected cell type-dependent effects of autophagy on polyglutamine aggregation revealed by natural genetic variation in C. elegans",
+     "phenotype": "PolyQ aggregation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4853",
+     "strains": "N2 x DR1350",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "zeel-1",
+   "wbgene_id": "WBGene00021463",
+   "chrom": "I",
+   "start": 2342216,
+   "end": 2350536,
+   "papers": [
+    {
+     "pmid": "18187622",
+     "doi": "10.1126/science.1151107",
+     "citation": "Seidel et al. (2008)",
+     "journal": "Science",
+     "title": "Widespread genetic incompatibility in C. elegans maintained by balancing selection",
+     "phenotype": "Embryonic lethality",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "peel-1",
+   "wbgene_id": "WBGene00077563",
+   "chrom": "I",
+   "start": 2352835,
+   "end": 2356238,
+   "papers": [
+    {
+     "pmid": "18187622",
+     "doi": "10.1126/science.1151107",
+     "citation": "Seidel et al. (2008)",
+     "journal": "Science",
+     "title": "Widespread genetic incompatibility in C. elegans maintained by balancing selection",
+     "phenotype": "Embryonic lethality",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "ppw-1",
+   "wbgene_id": "WBGene00004093",
+   "chrom": "I",
+   "start": 4185174,
+   "end": 4189956,
+   "papers": [
+    {
+     "pmid": "23589516",
+     "doi": "10.1534/g3.113.005785",
+     "citation": "Pollard & Rockman (2013)",
+     "journal": "G3",
+     "title": "Resistance to germline RNA interference in a Caenorhabditis elegans wild isolate exhibits complexity and nonadditivity",
+     "phenotype": "RNAi sensitivity",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    },
+    {
+     "pmid": "12225671",
+     "doi": "10.1016/s0960-9822(02)01110-7",
+     "citation": "Tijsterman et al. (2002)",
+     "journal": "Curr Biol",
+     "title": "PPW-1, a PAZ/PIWI protein required for efficient germline RNAi, is defective in a natural isolate of C. elegans",
+     "phenotype": "RNAi sensitivity",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "nath-10",
+   "wbgene_id": "WBGene00018866",
+   "chrom": "I",
+   "start": 5349646,
+   "end": 5353774,
+   "papers": [
+    {
+     "pmid": "22235190",
+     "doi": "10.1371/journal.pbio.1001230",
+     "citation": "Duveau & Félix (2012)",
+     "journal": "PLoS Biol",
+     "title": "Role of pleiotropy in the evolution of a cryptic developmental variation in Caenorhabditis elegans",
+     "phenotype": "Vulval induction",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x AB1",
+     "strains": "JU605 x JU606",
+     "qtv": "I746M",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "glct-3",
+   "wbgene_id": "WBGene00011781",
+   "chrom": "I",
+   "start": 12387705,
+   "end": 12388791,
+   "papers": [
+    {
+     "pmid": "32857789",
+     "doi": "10.1371/journal.pgen.1008984",
+     "citation": "Na et al. (2020)",
+     "journal": "PLoS Genet",
+     "title": "Natural variation in a glucuronosyltransferase modulates propionate sensitivity in a C. elegans propionic acidemia model",
+     "phenotype": "Drug response (propionate)",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "G19stop; F19fs",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "amx-2",
+   "wbgene_id": "WBGene00000138",
+   "chrom": "I",
+   "start": 12759587,
+   "end": 12764960,
+   "papers": [
+    {
+     "pmid": "28751501",
+     "doi": "10.1534/g3.117.1120",
+     "citation": "Sterken et al. (2017)",
+     "journal": "G3",
+     "title": "Ras/MAPK Modifier Loci Revealed by eQTL in Caenorhabditis elegans",
+     "phenotype": "Genetic perturbation (gene expression)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856",
+     "strains": "MT2124 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    },
+    {
+     "pmid": "25978500",
+     "doi": "10.1371/journal.pgen.1005236",
+     "citation": "Schmid et al. (2015)",
+     "journal": "PLoS Genet",
+     "title": "Systemic Regulation of RAS/MAPK Signaling by the Serotonin Metabolite 5-HIAA",
+     "phenotype": "Genetic perturbation (vulval induction)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856",
+     "strains": "MT2124 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "plep-1",
+   "wbgene_id": "WBGene00021797",
+   "chrom": "II",
+   "start": 4309635,
+   "end": 4312215,
+   "papers": [
+    {
+     "pmid": "26455306",
+     "doi": "10.1016/j.cub.2015.09.019",
+     "citation": "Noble et al. (2015)",
+     "journal": "Curr Biol",
+     "title": "Natural Variation in plep-1 Causes Male-Male Copulatory Behavior in C. elegans",
+     "phenotype": "Male-male plugging behavior",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - AB2 x CB4856",
+     "strains": "QG5 x QX1199",
+     "qtv": "V278D",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "exp-1",
+   "wbgene_id": "WBGene00001373",
+   "chrom": "II",
+   "start": 6157144,
+   "end": 6161094,
+   "papers": [
+    {
+     "pmid": "23284308",
+     "doi": "10.1371/journal.pgen.1003157",
+     "citation": "Bendesky et al. (2012)",
+     "journal": "PLoS Genet",
+     "title": "Long-range regulatory polymorphisms affecting a GABA receptor constitute a quantitative trait locus (QTL) for social behavior in Caenorhabditis elegans",
+     "phenotype": "Aggregation; bordering",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856; CSS - CB4856 > N2",
+     "strains": "N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "dbt-1",
+   "wbgene_id": "WBGene00014054",
+   "chrom": "II",
+   "start": 7942602,
+   "end": 7945206,
+   "papers": [
+    {
+     "pmid": "30958264",
+     "doi": "10.7554/eLife.40260",
+     "citation": "Zdraljevic et al. (2019)",
+     "journal": "eLife",
+     "title": "Natural variation in C. elegans arsenic toxicity is explained by differences in branched chain amino acid metabolism",
+     "phenotype": "Drug response (arsenic trioxide)",
+     "methods": [
+      "association",
+      "linkage"
+     ],
+     "design": "Wild isolates; RIAILs - N2 x CB4856",
+     "strains": "Wild isolates; QX1430 x CB4856",
+     "qtv": "C78S",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "top-2",
+   "wbgene_id": "WBGene00010785",
+   "chrom": "II",
+   "start": 11875148,
+   "end": 11880588,
+   "papers": [
+    {
+     "pmid": "28700616",
+     "doi": "10.1371/journal.pgen.1006891",
+     "citation": "Zdraljevic et al. (2017)",
+     "journal": "PLoS Genet",
+     "title": "Natural variation in a single amino acid substitution underlies physiological responses to topoisomerase II poisons",
+     "phenotype": "Drug response (etoposide, amsacrine)",
+     "methods": [
+      "association",
+      "linkage"
+     ],
+     "design": "Wild isolates; RIAILs - N2 x CB4856",
+     "strains": "Wild isolates; QX1430 x CB4856",
+     "qtv": "Q797M",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "set-24",
+   "wbgene_id": "WBGene00012845",
+   "chrom": "II",
+   "start": 12114971,
+   "end": 12130968,
+   "papers": [
+    {
+     "pmid": "30078564",
+     "doi": "10.1016/j.cub.2018.05.091",
+     "citation": "Frézal et al. (2018)",
+     "journal": "Curr Biol",
+     "title": "Natural Genetic Variation in a Multigenerational Phenotype in C. elegans",
+     "phenotype": "Temperature-induced sterility",
+     "methods": [
+      "BSA",
+      "linkage"
+     ],
+     "design": "BSA - MY10 x JU1395; RILs - MY10 x JU1395",
+     "strains": "MY10 x JU1395",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "nurf-1",
+   "wbgene_id": "WBGene00009180",
+   "chrom": "II",
+   "start": 14390713,
+   "end": 14407911,
+   "papers": [
+    {
+     "pmid": "28493873",
+     "doi": "10.1371/journal.pgen.1006769",
+     "citation": "Large et al. (2017)",
+     "journal": "PLoS Genet",
+     "title": "Modeling of a negative feedback mechanism explains antagonistic pleiotropy in reproduction in domesticated Caenorhabditis elegans strains",
+     "phenotype": "Fecundity",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x LSJ2",
+     "strains": "CX12311 x LSJ2",
+     "qtv": "Deletion",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "27467070",
+     "doi": "10.1371/journal.pgen.1006219",
+     "citation": "Large et al. (2016)",
+     "journal": "PLoS Genet",
+     "title": "Selection on a Subunit of the NURF Chromatin Remodeler Modifies Life History Traits in a Domesticated Strain of Caenorhabditis elegans",
+     "phenotype": "Reproductive timing; lifespan; dauer formation; growth rate; fecundity",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x LSJ2",
+     "strains": "CX12311 x LSJ2",
+     "qtv": "Deletion",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "pot-2",
+   "wbgene_id": "WBGene00010195",
+   "chrom": "II",
+   "start": 14524173,
+   "end": 14525108,
+   "papers": [
+    {
+     "pmid": "27449056",
+     "doi": "10.1534/genetics.116.191148",
+     "citation": "Cook et al. (2016)",
+     "journal": "Genetics",
+     "title": "The Genetic Basis of Natural Variation in Caenorhabditis elegans Telomere Length",
+     "phenotype": "Telomere length",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "sqst-5",
+   "wbgene_id": "WBGene00269434",
+   "chrom": "III",
+   "start": 146969,
+   "end": 147620,
+   "papers": [
+    {
+     "pmid": "33175833",
+     "doi": "10.1371/journal.pgen.1008986",
+     "citation": "Evans et al. (2020)",
+     "journal": "PLoS Genet",
+     "title": "Natural variation in the sequestosome-related gene, sqst-5, underlies zinc homeostasis in Caenorhabditis elegans",
+     "phenotype": "Drug response (zinc)",
+     "methods": [
+      "association",
+      "linkage"
+     ],
+     "design": "Wild isolates; RIAILs - N2 x CB4856",
+     "strains": "Wild isolates; QX1430 x CB4856; N2 x CB4856",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "eak-3",
+   "wbgene_id": "WBGene00022356",
+   "chrom": "III",
+   "start": 1175074,
+   "end": 1176558,
+   "papers": [
+    {
+     "pmid": "32888477",
+     "doi": "10.1016/j.cub.2020.08.004",
+     "citation": "Billard et al. (2020)",
+     "journal": "Curr Biol",
+     "title": "A Natural Mutational Event Uncovers a Life History Trade-Off via Hormonal Pleiotropy",
+     "phenotype": "Dauer formation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - JU1200 x JU751",
+     "strains": "JU1200 x JU751",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "ben-1",
+   "wbgene_id": "WBGene00000248",
+   "chrom": "III",
+   "start": 3537642,
+   "end": 3541639,
+   "papers": [
+    {
+     "pmid": "30372484",
+     "doi": "10.1371/journal.ppat.1007226",
+     "citation": "Hahnel et al. (2018)",
+     "journal": "PLoS Pathog",
+     "title": "Extreme allelic heterogeneity at a Caenorhabditis elegans beta-tubulin locus explains natural resistance to benzimidazoles",
+     "phenotype": "Drug response (albendazole)",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "rcan-1",
+   "wbgene_id": "WBGene00004321",
+   "chrom": "III",
+   "start": 5682301,
+   "end": 5684098,
+   "papers": [
+    {
+     "pmid": "32092052",
+     "doi": "10.1371/journal.pgen.1008606",
+     "citation": "Zhao et al. (2020)",
+     "journal": "PLoS Genet",
+     "title": "A spontaneous complex structural variant in rcan-1 increases exploratory behavior and laboratory fitness of Caenorhabditis elegans",
+     "phenotype": "Competitive fitness",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x LSJ2",
+     "strains": "CX12311 x LSJ2",
+     "qtv": "CNV",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "plg-1",
+   "wbgene_id": "WBGene00004041",
+   "chrom": "III",
+   "start": 8852261,
+   "end": 8853006,
+   "papers": [
+    {
+     "pmid": "18633349",
+     "doi": "10.1038/nature07171",
+     "citation": "Palopoli et al. (2008)",
+     "journal": "Nature",
+     "title": "Molecular basis of the copulatory plug polymorphism in Caenorhabditis elegans",
+     "phenotype": "Copulatory plugging; embryonic lethality",
+     "methods": [
+      "linkage"
+     ],
+     "design": "F2 - N2 x CB4855; RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4855",
+     "qtv": "TE insertion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "sup-35",
+   "wbgene_id": "WBGene00012976",
+   "chrom": "III",
+   "start": 11115754,
+   "end": 11119226,
+   "papers": [
+    {
+     "pmid": "28495877",
+     "doi": "10.1126/science.aan0621",
+     "citation": "Ben-David et al. (2017)",
+     "journal": "Science",
+     "title": "A maternal-effect selfish genetic element in Caenorhabditis elegans",
+     "phenotype": "Embryonic lethality",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x DL238",
+     "strains": "N2 x DL238",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "pha-1",
+   "wbgene_id": "WBGene00004010",
+   "chrom": "III",
+   "start": 11131775,
+   "end": 11136688,
+   "papers": [
+    {
+     "pmid": "28495877",
+     "doi": "10.1126/science.aan0621",
+     "citation": "Ben-David et al. (2017)",
+     "journal": "Science",
+     "title": "A maternal-effect selfish genetic element in Caenorhabditis elegans",
+     "phenotype": "Embryonic lethality",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x DL238",
+     "strains": "N2 x DL238",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "drh-1",
+   "wbgene_id": "WBGene00001090",
+   "chrom": "IV",
+   "start": 6607376,
+   "end": 6613353,
+   "papers": [
+    {
+     "pmid": "24137537",
+     "doi": "10.7554/eLife.00994",
+     "citation": "Ashe et al. (2013)",
+     "journal": "eLife",
+     "title": "A deletion polymorphism in the Caenorhabditis elegans RIG-I homolog disables viral RNA dicing and antiviral immunity",
+     "phenotype": "Orsay virus sensitivity",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "tra-3",
+   "wbgene_id": "WBGene00006606",
+   "chrom": "IV",
+   "start": 14436445,
+   "end": 14444183,
+   "papers": [
+    {
+     "pmid": "17335351",
+     "doi": "10.1371/journal.pgen.0030034",
+     "citation": "Kammenga et al. (2007)",
+     "journal": "PLoS Genet",
+     "title": "A Caenorhabditis elegans wild type defies the temperature-size rule owing to a single nucleotide polymorphism in tra-3",
+     "phenotype": "Temperature response (body size)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "F96L",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "piRNA",
+   "wbgene_id": null,
+   "chrom": "IV",
+   "start": 15570359,
+   "end": 16004711,
+   "papers": [
+    {
+     "pmid": "28819099",
+     "doi": "10.1038/s41467-017-00386-x",
+     "citation": "Lee et al. (2017)",
+     "journal": "Nat Commun",
+     "title": "The genetic basis of natural variation in a phoretic behavior",
+     "phenotype": "Nictation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "sti-1",
+   "wbgene_id": "WBGene00019983",
+   "chrom": "V",
+   "start": 773518,
+   "end": 774775,
+   "papers": [
+    {
+     "pmid": "31213597",
+     "doi": "10.1038/s41467-019-10636-9",
+     "citation": "Burga et al. (2019)",
+     "journal": "Nat Commun",
+     "title": "Fast genetic mapping of complex traits in C. elegans using millions of individuals in bulk",
+     "phenotype": "Drug response (abamectin); stress resistance (H2O2); fitness; gene expression",
+     "methods": [
+      "BSA"
+     ],
+     "design": "BSA - N2 x CB4856",
+     "strains": "N2 fog-2(q71) x CB4856 fog-2(q71)",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "glb-5",
+   "wbgene_id": "WBGene00015964",
+   "chrom": "V",
+   "start": 5558890,
+   "end": 5564263,
+   "papers": [
+    {
+     "pmid": "19285466",
+     "doi": "10.1016/j.neuron.2009.02.012",
+     "citation": "McGrath et al. (2009)",
+     "journal": "Neuron",
+     "title": "Quantitative mapping of a digenic behavioral trait implicates globin variation in C. elegans sensory behaviors",
+     "phenotype": "Oxygen sensing; oxygen response",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "Insertion",
+     "origin": "laboratory",
+     "frequency": null
+    },
+    {
+     "pmid": "19262507",
+     "doi": "10.1038/nature07820",
+     "citation": "Persson et al. (2009)",
+     "journal": "Nature",
+     "title": "Natural variation in a neural globin tunes oxygen sensing in wild Caenorhabditis elegans",
+     "phenotype": "Oxygen sensing; oxygen response",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856",
+     "strains": "AX613 x CB4856",
+     "qtv": "Insertion",
+     "origin": "laboratory",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "scd-2",
+   "wbgene_id": "WBGene00004740",
+   "chrom": "V",
+   "start": 6633225,
+   "end": 6639665,
+   "papers": [
+    {
+     "pmid": "18674914",
+     "doi": "10.1016/j.cub.2008.06.060",
+     "citation": "Reiner et al. (2008)",
+     "journal": "Curr Biol",
+     "title": "C. elegans anaplastic lymphoma kinase ortholog SCD-2 controls dauer formation by modulating TGF-beta signaling",
+     "phenotype": "Dauer formation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "F2 - N2 x CB4507",
+     "strains": "N2 x CB4507",
+     "qtv": "G985R; G1174E",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "mab-23",
+   "wbgene_id": "WBGene00003114",
+   "chrom": "V",
+   "start": 10633058,
+   "end": 10635525,
+   "papers": [
+    {
+     "pmid": "12231628",
+     "doi": "10.1101/gad.1012602",
+     "citation": "Lints & Emmons (2002)",
+     "journal": "Genes Dev",
+     "title": "Regulation of sex-specific differentiation and mating behavior in C. elegans by a new member of the DM domain transcription factor family",
+     "phenotype": "Male tail morphology",
+     "methods": [
+      "linkage"
+     ],
+     "design": "F2 - N2 x KR314",
+     "strains": "N2 x KR314",
+     "qtv": "C38F",
+     "origin": "natural",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "9136008",
+     "doi": "10.1093/genetics/146.1.149",
+     "citation": "Hodgkin & Doniach (1997)",
+     "journal": "Genetics",
+     "title": "Natural variation and copulatory plug formation in Caenorhabditis elegans",
+     "phenotype": "Male tail morphology",
+     "methods": [
+      "linkage"
+     ],
+     "design": "F2 - N2 x KR314",
+     "strains": "N2 x KR314",
+     "qtv": "C38F",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "scb-1",
+   "wbgene_id": "WBGene00010407",
+   "chrom": "V",
+   "start": 11118766,
+   "end": 11119705,
+   "papers": [
+    {
+     "pmid": "32385045",
+     "doi": "10.1534/g3.120.401310",
+     "citation": "Evans & Andersen (2020)",
+     "journal": "G3",
+     "title": "The Gene scb-1 Underlies Variation in Caenorhabditis elegans Chemotherapeutic Responses",
+     "phenotype": "Drug response (amsacrine, bleomycin, bortezomib, carmustine, cisplatin, etoposide, puromycin, silver); gene expression",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "QX1430 x CB4856; N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    },
+    {
+     "pmid": "31171655",
+     "doi": "10.1534/genetics.119.302286",
+     "citation": "Brady et al. (2019)",
+     "journal": "Genetics",
+     "title": "A Novel Gene Underlies Bleomycin-Response Variation in Caenorhabditis elegans",
+     "phenotype": "Drug response (bleomycin); gene expression",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "QX1430 x CB4856; N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "srx-43",
+   "wbgene_id": "WBGene00005934",
+   "chrom": "V",
+   "start": 16017971,
+   "end": 16020066,
+   "papers": [
+    {
+     "pmid": "27799655",
+     "doi": "10.1038/nature19848",
+     "citation": "Greene et al. (2016)",
+     "journal": "Nature",
+     "title": "Balancing selection shapes density-dependent foraging behaviour",
+     "phenotype": "Pheromone sensitivity",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - MY14 x CX12311",
+     "strains": "MY14 x CX12311",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "glc-1",
+   "wbgene_id": "WBGene00001591",
+   "chrom": "V",
+   "start": 16219634,
+   "end": 16221917,
+   "papers": [
+    {
+     "pmid": "22301316",
+     "doi": "10.1126/science.1214318",
+     "citation": "Ghosh et al. (2012)",
+     "journal": "Science",
+     "title": "Natural variation in a chloride channel subunit confers avermectin resistance in C. elegans",
+     "phenotype": "Drug response (abamectin); pathogen response (Streptomyces avermitilis)",
+     "methods": [
+      "association",
+      "linkage"
+     ],
+     "design": "Wild isolates; RIAILs - N2 x CB4856",
+     "strains": "Wild isolates; N2 x CB4856",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    },
+    {
+     "pmid": "22286215",
+     "doi": "10.1038/ng.1050",
+     "citation": "Andersen et al. (2012)",
+     "journal": "Nat Genet",
+     "title": "Chromosome-scale selective sweeps shape Caenorhabditis elegans genomic diversity",
+     "phenotype": "Drug response (abamectin)",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    }
+   ]
+  },
+  {
+   "gene": "kcnl-1",
+   "wbgene_id": "WBGene00007176",
+   "chrom": "V",
+   "start": 19565382,
+   "end": 19606124,
+   "papers": [
+    {
+     "pmid": "33536214",
+     "doi": "10.1126/sciadv.abd9941",
+     "citation": "Vigne et al. (2021)",
+     "journal": "Sci Adv",
+     "title": "A single-nucleotide change underlies the genetic assimilation of a plastic trait",
+     "phenotype": "Matricidal hatching",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - JU1200 x JU751",
+     "strains": "JU1200 x JU751",
+     "qtv": "V530L",
+     "origin": "natural",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "npr-1",
+   "wbgene_id": "WBGene00003807",
+   "chrom": "X",
+   "start": 4767152,
+   "end": 4769985,
+   "papers": [
+    {
+     "pmid": "27066825",
+     "doi": "10.1186/s12864-016-2603-8",
+     "citation": "Nakad et al. (2016)",
+     "journal": "BMC Genomics",
+     "title": "Contrasting invertebrate immune defense behaviors caused by a single gene, the Caenorhabditis elegans neuropeptide receptor gene npr-1",
+     "phenotype": "Pathogen response (Bacillus thuringiensis)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856; NILs - CB4856 > N2",
+     "strains": "N2 x CB4856",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "24586193",
+     "doi": "10.1371/journal.pgen.1004156",
+     "citation": "Andersen et al. (2014)",
+     "journal": "PLoS Genet",
+     "title": "A variant in the neuropeptide receptor npr-1 is a major determinant of Caenorhabditis elegans growth and physiology",
+     "phenotype": "Fecundity; body size; pathogen avoidance (Staphylococcus aureus)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "19285466",
+     "doi": "10.1016/j.neuron.2009.02.012",
+     "citation": "McGrath et al. (2009)",
+     "journal": "Neuron",
+     "title": "Quantitative mapping of a digenic behavioral trait implicates globin variation in C. elegans sensory behaviors",
+     "phenotype": "Oxygen sensing; oxygen response",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "19262507",
+     "doi": "10.1038/nature07820",
+     "citation": "Persson et al. (2009)",
+     "journal": "Nature",
+     "title": "Natural variation in a neural globin tunes oxygen sensing in wild Caenorhabditis elegans",
+     "phenotype": "Oxygen sensing; oxygen response",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x CB4856",
+     "strains": "AX613 x CB4856",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "19150845",
+     "doi": "10.1126/science.1166527",
+     "citation": "Reddy et al. (2009)",
+     "journal": "Science",
+     "title": "A polymorphism in npr-1 is a behavioral determinant of pathogen susceptibility in C. elegans",
+     "phenotype": "Clumping; pathogen avoidance (Pseudomonas aeruginosa)",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    },
+    {
+     "pmid": "9741632",
+     "doi": "10.1016/s0092-8674(00)81609-8",
+     "citation": "de Bono & Bargmann (1998)",
+     "journal": "Cell",
+     "title": "Natural variation in a neuropeptide Y receptor homolog modifies social behavior and food response in C. elegans",
+     "phenotype": "Clumping",
+     "methods": [
+      "linkage"
+     ],
+     "design": "F2 - N2 x RC301",
+     "strains": "N2 lon-2(e678) x DA650",
+     "qtv": "V215F",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "tyra-3",
+   "wbgene_id": "WBGene00006475",
+   "chrom": "X",
+   "start": 4948049,
+   "end": 4955358,
+   "papers": [
+    {
+     "pmid": "21412235",
+     "doi": "10.1038/nature09821",
+     "citation": "Bendesky et al. (2011)",
+     "journal": "Nature",
+     "title": "Catecholamine receptor polymorphisms affect decision-making in C. elegans",
+     "phenotype": "Food foraging response",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": null,
+     "origin": "natural",
+     "frequency": null
+    }
+   ]
+  },
+  {
+   "gene": "col-182",
+   "wbgene_id": "WBGene00000755",
+   "chrom": "X",
+   "start": 12636153,
+   "end": 12637056,
+   "papers": [
+    {
+     "pmid": "32423919",
+     "doi": "10.1534/g3.120.401336",
+     "citation": "Noble et al. (2020)",
+     "journal": "G3",
+     "title": "The Ancestral Caenorhabditis elegans Cuticle Suppresses rol-1",
+     "phenotype": "Genetic perturbation (movement); body size",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RIAILs - N2 x CB4856",
+     "strains": "N2 x CB4856",
+     "qtv": "Insertion",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "srg-36",
+   "wbgene_id": "WBGene00005193",
+   "chrom": "X",
+   "start": 14229668,
+   "end": 14234466,
+   "papers": [
+    {
+     "pmid": "21849976",
+     "doi": "10.1038/nature10378",
+     "citation": "McGrath et al. (2011)",
+     "journal": "Nature",
+     "title": "Parallel evolution of domesticated Caenorhabditis species targets pheromone receptor genes",
+     "phenotype": "Dauer formation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x LSJ2",
+     "strains": "CX12311 x LSJ2",
+     "qtv": "Deletion",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  },
+  {
+   "gene": "srg-37",
+   "wbgene_id": "WBGene00005194",
+   "chrom": "X",
+   "start": 14233944,
+   "end": 14235032,
+   "papers": [
+    {
+     "pmid": "31548647",
+     "doi": "10.1038/s41559-019-0982-3",
+     "citation": "Lee et al. (2019)",
+     "journal": "Nat Ecol Evol",
+     "title": "Selection and gene flow shape niche-associated variation in pheromone response",
+     "phenotype": "Pheromone response (dauer formation)",
+     "methods": [
+      "association"
+     ],
+     "design": "Wild isolates",
+     "strains": "Wild isolates",
+     "qtv": "Deletion",
+     "origin": "natural",
+     "frequency": "common"
+    },
+    {
+     "pmid": "21849976",
+     "doi": "10.1038/nature10378",
+     "citation": "McGrath et al. (2011)",
+     "journal": "Nature",
+     "title": "Parallel evolution of domesticated Caenorhabditis species targets pheromone receptor genes",
+     "phenotype": "Dauer formation",
+     "methods": [
+      "linkage"
+     ],
+     "design": "RILs - N2 x LSJ2",
+     "strains": "CX12311 x LSJ2",
+     "qtv": "Deletion",
+     "origin": "laboratory",
+     "frequency": "rare"
+    }
+   ]
+  }
+ ]
+}
