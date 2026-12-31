@@ -61,7 +61,7 @@ To place the map inside another page, load `qtg-map.css` and `qtg-map.js` and ca
 
 ## What counts
 
-The causal gene was tested directly, for example by genome editing, transgenic rescue, or a mutant allele. Mapping is not required: a gene picked from sequence data and then tested has the method `candidate`.
+The causal gene was tested directly, for example by genome editing, transgenic rescue, or a mutant allele. Mapping is not required: a gene picked from sequence data and then tested has the method `candidate`. Fill in `qtv` only if the variant itself was validated. Without it, the gene is on the map but not bold.
 
 ## Differences from the published figure and tables
 
