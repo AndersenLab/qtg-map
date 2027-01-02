@@ -3,6 +3,15 @@
   position:relative; color:var(--qtg-ink); font-size:14px; line-height:1.4; }
 .qtg *, .qtg *::before { box-sizing:border-box; }
 .qtg [hidden] { display:none !important; }
+.qtg-set { font-size:14px; }
+.qtg-tabs { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 16px; border-bottom:1px solid #cfd4d9; }
+.qtg-tab { padding:8px 16px; min-height:40px; border:0; border-bottom:3px solid transparent; background:none; color:#5b6068;
+  font:inherit; font-size:15px; cursor:pointer; }
+.qtg-tab em { font-style:italic; }
+.qtg-tab[aria-selected=true] { color:#0719bc; border-bottom-color:#0719bc; font-weight:600; }
+.qtg-tab:hover { color:#101010; }
+.qtg-tab:focus-visible { outline:2px solid #0719bc; outline-offset:-2px; }
+.qtg-pane:focus { outline:none; }
 .qtg-bar { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:0 0 12px; }
 .qtg-key { display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:4px 12px; border:1px solid var(--qtg-line);
   border-radius:6px; background:#fff; color:inherit; font:inherit; cursor:pointer; }

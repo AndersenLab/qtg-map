@@ -1,7 +1,8 @@
 """Read the curated tables, validate them, and write qtg_map/qtg.json.
 
-    python -m qtg_map.sync           # use the committed snapshot in data/*.csv
-    python -m qtg_map.sync --pull    # download the Google Sheet first
+    python -m qtg_map.sync                        # use the committed snapshot in data/*.csv
+    python -m qtg_map.sync --pull                 # download the Google Sheet first
+    python -m qtg_map.sync --species briggsae     # one species only
 
 Any validation error stops the run before a file is changed, so a typo in the
 Sheet cannot reach the website. Standard library only.
@@ -20,16 +21,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEET_ID = os.environ.get("QTG_SHEET_ID", "1vsYSvpI012brj0hOYP_8pj5bKcRpwkCOQv1jzshNCHI")
-SHEET_GID = {"genes": "1001", "evidence": "1145953043"}
+SHEET_GID = {"elegans_genes": "1001", "elegans_evidence": "1145953043",
+             "briggsae_genes": "2001", "briggsae_evidence": "2002",
+             "tropicalis_genes": "3001", "tropicalis_evidence": "3002"}
 
-# WBcel235 nuclear chromosome lengths (bp)
-CHROMS = {"I": 15072434, "II": 15279421, "III": 13783801, "IV": 17493829, "V": 20924180, "X": 17718942}
-METHODS = ("association", "linkage", "BSA", "candidate")
-COLUMNS = {
-    "genes": "gene wbgene_id chrom start end paralogues notes aliases".split(),
-    "evidence": ("gene pmid citation journal title doi phenotype mapping_method experimental_design strains "
-                 "qtv allele_origin allele_frequency pleiotropy include source notes").split(),
+# Nuclear chromosome lengths (bp) of each species' CaeNDR reference genome.
+SPECIES = {
+    "elegans": {"name": "C. elegans", "assembly": "WBcel235", "strain": "N2", "annotation": "wbcel235_ensembl116_genes.tsv.gz",
+                "chroms": {"I": 15072434, "II": 15279421, "III": 13783801, "IV": 17493829, "V": 20924180, "X": 17718942}},
+    "briggsae": {"name": "C. briggsae", "assembly": "QX1410", "strain": "QX1410", "annotation": None,
+                 "chroms": {"I": 15540809, "II": 16595099, "III": 14810976, "IV": 17080301, "V": 19933398, "X": 22220885}},
+    "tropicalis": {"name": "C. tropicalis", "assembly": "NIC58", "strain": "NIC58", "annotation": None,
+                   "chroms": {"I": 12301352, "II": 12746191, "III": 11893256, "IV": 13967141, "V": 15342032, "X": 15972007}},
 }
+METHODS = ("association", "linkage", "BSA", "candidate")
+GENE_COLUMNS = "gene wbgene_id chrom start end paralogues notes aliases".split()
+EVIDENCE_COLUMNS = ("gene pmid citation journal title doi phenotype mapping_method experimental_design strains "
+                    "qtv allele_origin allele_frequency pleiotropy include source notes").split()
+COLUMNS = {f"{s}_{t}": (GENE_COLUMNS if t == "genes" else EVIDENCE_COLUMNS) for s in SPECIES for t in ("genes", "evidence")}
 
 
 class SheetError(Exception):
@@ -50,13 +59,19 @@ def parse(text, tab):
 
 
 def pull(tab):
-    url = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={SHEET_GID[tab]}"
+    gid = SHEET_GID.get(tab)
+    if gid is None:
+        raise SheetError(f"{tab} tab: no sheet gid is configured, so --pull cannot read it")
+    url = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={gid}"
     with urllib.request.urlopen(url, timeout=60) as r:
         return r.read().decode("utf-8")
 
 
-def read_annotation():
-    path = ROOT / "data/reference/wbcel235_ensembl116_genes.tsv.gz"
+def read_annotation(species="elegans"):
+    name = SPECIES[species]["annotation"]
+    if not name:
+        return {}, {}
+    path = ROOT / "data/reference" / name
     with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     return {r["wbgene_id"]: r for r in rows}, {r["symbol"]: r for r in rows if r["symbol"]}
@@ -79,7 +94,8 @@ def split(x):
     return [v.strip() for v in x.split(";") if v.strip()]
 
 
-def validate(genes, evidence, by_id):
+def validate(genes, evidence, by_id, species="elegans"):
+    CHROMS = SPECIES[species]["chroms"]
     err = []
     names = Counter(g["gene"] for g in genes)
     for g in genes:
@@ -94,10 +110,10 @@ def validate(genes, evidence, by_id):
             err.append(f"genes: {who} has no usable position, and none was found in the annotation")
         elif not 1 <= s <= e <= CHROMS[g["chrom"]]:
             err.append(f"genes: {who} is off the chromosome, or its start is after its end")
-        if g["wbgene_id"]:
+        if g["wbgene_id"] and by_id:
             ref = by_id.get(g["wbgene_id"])
             if not ref:
-                err.append(f"genes: {who} has a WBGene ID that is not in the annotation ({g['wbgene_id']})")
+                err.append(f"genes: {who} has a gene ID that is not in the annotation ({g['wbgene_id']})")
                 continue
             # A new gene name can still be a sequence name, such as C08B6.3, in the annotation.
             if re.fullmatch(r"[a-z]{3,4}-\d+\S*", ref["symbol"]) and ref["symbol"] != g["gene"]:
@@ -131,7 +147,8 @@ def validate(genes, evidence, by_id):
     return list(dict.fromkeys(err))
 
 
-def to_json(genes, evidence):
+def to_json(genes, evidence, species="elegans"):
+    CHROMS = SPECIES[species]["chroms"]
     papers = {}
     for r in sorted(evidence, key=lambda r: -int(r["pmid"])):
         if r["include"].upper() != "TRUE":
@@ -145,7 +162,9 @@ def to_json(genes, evidence):
     order = list(CHROMS)
     shown = sorted((g for g in genes if g["gene"] in papers), key=lambda g: (order.index(g["chrom"]), int(g["start"])))
     return {
-        "assembly": "WBcel235",
+        "species": SPECIES[species]["name"],
+        "order": list(SPECIES).index(species),
+        "assembly": SPECIES[species]["assembly"],
         "chromosomes": [{"chrom": c, "length": n} for c, n in CHROMS.items()],
         "genes": [{"gene": g["gene"], "wbgene_id": g["wbgene_id"] or None, "chrom": g["chrom"],
                    "start": int(g["start"]), "end": int(g["end"]), "aliases": split(g["aliases"]), "papers": papers[g["gene"]]} for g in shown],
@@ -162,24 +181,35 @@ def write_csv(path, tab, rows):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pull", action="store_true", help="download the Google Sheet first")
+    ap.add_argument("--species", choices=list(SPECIES), action="append", help="only this species (repeatable)")
     args = ap.parse_args(argv)
+    wanted = args.species or list(SPECIES)
+    tabs = [f"{s}_{t}" for s in wanted for t in ("genes", "evidence")]
     try:
-        tables = {t: parse(pull(t) if args.pull else (ROOT / f"data/{t}.csv").read_text(encoding="utf-8"), t) for t in COLUMNS}
+        tables = {t: parse(pull(t) if args.pull else (ROOT / f"data/{t}.csv").read_text(encoding="utf-8"), t) for t in tabs}
     except (SheetError, OSError) as e:
         print(f"Could not read the tables: {e}", file=sys.stderr)
         return 1
-    genes, evidence = tables["genes"], tables["evidence"]
-    by_id, by_symbol = read_annotation()
-    fill(genes, by_id, by_symbol)
-    err = validate(genes, evidence, by_id)
+    err, out = [], {}
+    for s in wanted:
+        genes, evidence = tables[f"{s}_genes"], tables[f"{s}_evidence"]
+        by_id, by_symbol = read_annotation(s)
+        fill(genes, by_id, by_symbol)
+        found = validate(genes, evidence, by_id, s)
+        err += [f"{s}: {e}" for e in found]
+        out[s] = (genes, evidence)
     if err:
         print("Validation failed. Nothing was written.\n- " + "\n- ".join(err), file=sys.stderr)
         return 1
-    out = to_json(genes, evidence)
-    write_csv(ROOT / "data/genes.csv", "genes", genes)
-    write_csv(ROOT / "data/evidence.csv", "evidence", evidence)
-    (ROOT / "qtg_map/qtg.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{len(out['genes'])} genes and {sum(len(g['papers']) for g in out['genes'])} gene-paper records written")
+    data = json.loads((ROOT / "qtg_map/qtg.json").read_text(encoding="utf-8")) if (ROOT / "qtg_map/qtg.json").exists() else {}
+    for s, (genes, evidence) in out.items():
+        write_csv(ROOT / f"data/{s}_genes.csv", f"{s}_genes", genes)
+        write_csv(ROOT / f"data/{s}_evidence.csv", f"{s}_evidence", evidence)
+        data[s] = to_json(genes, evidence, s)
+    data = {s: data[s] for s in SPECIES if s in data}
+    (ROOT / "qtg_map/qtg.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    for s, d in data.items():
+        print(f"{SPECIES[s]['name']}: {len(d['genes'])} genes and {sum(len(g['papers']) for g in d['genes'])} gene-paper records")
     return 0
 
 

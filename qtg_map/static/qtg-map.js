@@ -65,7 +65,48 @@
     });
   }
 
-  function render(root, data) {
+  // data is either one species' map or {key: map}. Tabs appear only when there is more than one.
+  function render(root, all) {
+    // Sort by the order the sync wrote, since some JSON encoders sort object keys.
+    var keys = all.chromosomes ? null : Object.keys(all).sort(function (a, b) { return (all[a].order || 0) - (all[b].order || 0); });
+    if (!keys) return one(root, all, null, null);
+    if (keys.length === 1) return one(root, all[keys[0]], null, null);
+    root.textContent = ''; root.classList.add('qtg-set');
+    var strip = el('div', { 'class': 'qtg-tabs', role: 'tablist', 'aria-label': 'Species' });
+    var body = el('div', {});
+    root.appendChild(strip); root.appendChild(body);
+    var panes = {}, drawn = {};
+    function show(k, focus) {
+      keys.forEach(function (o) {
+        var on = o === k;
+        panes[o].tab.setAttribute('aria-selected', on);
+        panes[o].tab.setAttribute('tabindex', on ? 0 : -1);
+        panes[o].pane.hidden = !on;
+      });
+      if (!drawn[k]) { drawn[k] = true; one(panes[k].pane, all[k], k, panes[k].tab.id); }
+      else panes[k].redraw && panes[k].redraw();
+      if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
+      if (focus) panes[k].tab.focus();
+    }
+    keys.forEach(function (k, i) {
+      var id = 'qtg-tab-' + k;
+      var tab = el('button', { type: 'button', 'class': 'qtg-tab', id: id, role: 'tab', 'aria-selected': 'false', 'aria-controls': 'qtg-pane-' + k, tabindex: '-1' }, el('em', {}, all[k].species));
+      var pane = el('div', { 'class': 'qtg-pane', id: 'qtg-pane-' + k, role: 'tabpanel', 'aria-labelledby': id, tabindex: '0', hidden: '' });
+      panes[k] = { tab: tab, pane: pane };
+      tab.addEventListener('click', function () { show(k, false); });
+      tab.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(keys[(i + d + keys.length) % keys.length], true); }
+      });
+      strip.appendChild(tab); body.appendChild(pane);
+    });
+    var start = keys.indexOf(location.hash.slice(1)) > -1 ? location.hash.slice(1) : keys[0];
+    show(start, false);
+    window.addEventListener('hashchange', function () { if (keys.indexOf(location.hash.slice(1)) > -1) show(location.hash.slice(1), false); });
+    Object.keys(panes).forEach(function (k) { panes[k].redraw = function () { var e = new Event('resize'); window.dispatchEvent(e); }; });
+  }
+
+  function one(root, data, key, tabId) {
     var genes = prepare(data), on = { association: true, linkage: true, BSA: true, candidate: true }, query = '', pinned = null, width = 0, BAR = 34;
     root.textContent = ''; root.classList.add('qtg');
 
@@ -80,6 +121,7 @@
     bar.appendChild(find);
     var plot = el('div', { 'class': 'qtg-plot' }), slide = el('div', { 'class': 'qtg-slide' }), tip = el('div', { 'class': 'qtg-tip', hidden: '' });
     var count = el('p', { 'class': 'qtg-note', 'aria-live': 'polite' });
+    if (key) root.classList.add('qtg');
     plot.appendChild(slide); plot.appendChild(tip); slide.addEventListener('scroll', function () { if (!tip.hidden) close(); });
     root.appendChild(count); root.appendChild(bar); root.appendChild(plot); root.appendChild(table());
 
@@ -150,7 +192,7 @@
       BAR = tight ? 24 : 34;
       var cw = (full - axis) / data.chromosomes.length, height = TOP + H + FOOT;
       var longest = Math.max.apply(null, data.chromosomes.map(function (c) { return c.length; })), base = TOP + H;
-      var s = svg('svg', { viewBox: '0 0 ' + full + ' ' + height, height: height, style: 'width:' + full + 'px', role: 'group', 'aria-label': 'Validated quantitative trait genes on the C. elegans chromosomes' });
+      var s = svg('svg', { viewBox: '0 0 ' + full + ' ' + height, height: height, style: 'width:' + full + 'px', role: 'group', 'aria-label': 'Validated quantitative trait genes on the ' + (data.species || 'C. elegans') + ' chromosomes' });
       pinned = null; tip.hidden = true;
       var a = svg('g', { 'class': 'qtg-axis', 'aria-hidden': 'true' });
       for (var t = 0; t <= 20; t += 5) {
@@ -228,7 +270,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinned) { var l = pinned.label; close(); l.focus(); } });
     document.addEventListener('click', function (e) { if (pinned && !tip.contains(e.target) && !pinned.label.contains(e.target)) close(); });
     draw();
-    new ResizeObserver(function () { if (plot.clientWidth !== width) draw(); }).observe(plot);
+    new ResizeObserver(function () { if (plot.clientWidth && plot.clientWidth !== width) draw(); }).observe(plot);
   }
 
   function start() {

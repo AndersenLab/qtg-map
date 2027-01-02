@@ -1,8 +1,18 @@
 # CaeNDR QTG map
 
-An interactive version of Figure 1 from [Evans *et al.* (2021)](https://doi.org/10.1016/j.tig.2021.06.005): validated quantitative trait genes (QTGs) on the *C. elegans* chromosomes. Hover for details, click to open the paper.
+An interactive version of Figure 1 from [Evans *et al.* (2021)](https://doi.org/10.1016/j.tig.2021.06.005): validated quantitative trait genes (QTGs) on the chromosomes of three *Caenorhabditis* species, one tab each. Hover for details, click to open the paper.
 
-The map holds the review's 37 genes plus later additions. The data live in a [Google Sheet](https://docs.google.com/spreadsheets/d/1vsYSvpI012brj0hOYP_8pj5bKcRpwkCOQv1jzshNCHI/edit). The site never reads the Sheet directly. A sync step checks it and writes `qtg_map/qtg.json`, so a typo in the Sheet cannot break the page.
+| Species | Reference | Genes |
+|---|---|---|
+| *C. elegans* | WBcel235 (N2) | the review's 37, plus later additions |
+| *C. briggsae* | QX1410 | from a PubMed search |
+| *C. tropicalis* | NIC58 | from a PubMed search |
+
+Each tab has its own link: add `#elegans`, `#briggsae` or `#tropicalis` to the address.
+
+The data live in a [Google Sheet](https://docs.google.com/spreadsheets/d/1vsYSvpI012brj0hOYP_8pj5bKcRpwkCOQv1jzshNCHI/edit), one pair of tabs per species. The site never reads the Sheet directly. A sync step checks it and writes `qtg_map/qtg.json`, so a typo in the Sheet cannot break the page.
+
+In *C. briggsae* and *C. tropicalis*, several causal genes sit in hyperdivergent haplotypes that are absent from the reference genome. Those rows carry the homologous locus instead, and say so in their notes, so the band marks a region rather than a gene.
 
 ## Run it
 
@@ -15,12 +25,12 @@ python -m pytest
 
 ## Update the data
 
-1. Edit the Sheet. A new paper for a known gene is one row in `evidence`. A new gene also needs one row in `genes`, where the name alone is enough: the sync fills in the ID and position. For a name too new for the annotation, also give the WBGene ID.
+1. Edit the Sheet, in that species' pair of tabs. A new paper for a known gene is one row in `<species>_evidence`. A new gene also needs one row in `<species>_genes`. For *C. elegans* the name alone is enough, because the sync fills in the ID and position from the annotation; for a name too new for the annotation, also give the WBGene ID. *C. briggsae* and *C. tropicalis* have no annotation file yet, so give `chrom`, `start` and `end` yourself.
    Undecided papers wait in the `candidates` tab. The sync does not read that tab.
 2. Run the "Update data" workflow in GitHub Actions, or wait for the 1st of the month. It opens a pull request that shows what changed.
 3. Review and merge. The "Publish page" workflow then rebuilds the public page.
 
-By hand: `python -m qtg_map.sync --pull`. Without `--pull` it checks the copies in `data/`.
+By hand: `python -m qtg_map.sync --pull`. Without `--pull` it checks the copies in `data/`. Add `--species briggsae` to do one species at a time.
 
 The sync stops, and writes nothing, when a position disagrees with the WBcel235 annotation, a gene symbol and WBGene ID do not match, a DOI or PMID is malformed, a mapping method is unknown, or a gene has no paper.
 
@@ -49,15 +59,15 @@ Then add a link to the Tools menu in `templates/_includes/navbar.html` and a car
 | `/tools/qtg-map/embed` | The map alone, for an iframe |
 | `/tools/qtg-map/data.json` | The data |
 
-To place the map inside another page, load `qtg-map.css` and `qtg-map.js` and call `QtgMap.render(element, data)`.
+To place the map inside another page, load `qtg-map.css` and `qtg-map.js` and call `QtgMap.render(element, data)`. Pass the whole object for the tabbed view, or one species' entry (`data.briggsae`) for that species alone.
 
 ## Files
 
 | Path | Contents |
 |---|---|
 | `qtg_map/` | Blueprint, templates, widget, sync script, and generated `qtg.json` |
-| `data/genes.csv`, `data/evidence.csv` | Last validated copy of the Sheet |
-| `data/reference/` | Gene positions from Ensembl BioMart (Ensembl Genes 116, WBcel235) |
+| `data/<species>_genes.csv`, `data/<species>_evidence.csv` | Last validated copy of the Sheet, per species |
+| `data/reference/` | *C. elegans* gene positions from Ensembl BioMart (Ensembl Genes 116, WBcel235) |
 | `tests/` | Data, validation, and route tests |
 
 ## What counts
