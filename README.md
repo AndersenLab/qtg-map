@@ -30,6 +30,12 @@ python -m pytest
 2. Run the "Update data" workflow in GitHub Actions, or wait for the 1st of the month. It opens a pull request that shows what changed.
 3. Review and merge. The "Publish page" workflow then rebuilds the public page.
 
+Preprints count. When one is published, swap its `pmid`, `citation`, `journal`, `title`, and `doi` for the journal version. The monthly run asks PubMed about every preprint row and opens an issue when one has been published, so this does not have to be watched by hand. To check at any time:
+
+```sh
+python -m qtg_map.preprints
+```
+
 By hand: `python -m qtg_map.sync --pull`. Without `--pull` it checks the copies in `data/`. Add `--species briggsae` to do one species at a time.
 
 The sync stops, and writes nothing, when a position disagrees with the WBcel235 annotation, a gene symbol and WBGene ID do not match, a DOI or PMID is malformed, a mapping method is unknown, or a gene has no paper.
@@ -68,7 +74,8 @@ To place the map inside another page, load `qtg-map.css` and `qtg-map.js` and ca
 | `qtg_map/` | Blueprint, templates, widget, sync script, and generated `qtg.json` |
 | `data/<species>_genes.csv`, `data/<species>_evidence.csv` | Last validated copy of the Sheet, per species |
 | `data/reference/` | *C. elegans* gene positions from Ensembl BioMart (Ensembl Genes 116, WBcel235) |
-| `tests/` | Data, validation, and route tests |
+| `qtg_map/preprints.py` | Asks PubMed whether a cited preprint is now published |
+| `tests/` | Data, validation, preprint, and route tests |
 
 ## What counts
 

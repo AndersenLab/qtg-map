@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from app import app
-from qtg_map import load_data, sync
+from qtg_map import load_data, preprints, sync
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -124,3 +124,38 @@ def test_routes():
     assert b"<h1>" not in c.get("/tools/qtg-map/embed").data
     assert len(c.get("/tools/qtg-map/data.json").json["elegans"]["genes"]) == len(load_data()["elegans"]["genes"])
     assert c.get("/tools/qtg-map/static/qtg-map.js").status_code == 200
+
+
+PUBMED_XML = """<?xml version="1.0"?>
+<PubmedArticleSet>
+ <PubmedArticle><MedlineCitation><PMID Version="1">42990224</PMID>
+  <CommentsCorrectionsList>
+   <CommentsCorrections RefType="UpdateIn">
+    <RefSource>Nat Ecol Evol. 2027 Mar;11(3):400-412</RefSource><PMID Version="1">43999001</PMID>
+   </CommentsCorrections>
+  </CommentsCorrectionsList></MedlineCitation></PubmedArticle>
+ <PubmedArticle><MedlineCitation><PMID Version="1">42000001</PMID>
+  <CommentsCorrectionsList>
+   <CommentsCorrections RefType="CommentIn"><RefSource>Some commentary</RefSource><PMID>1</PMID></CommentsCorrections>
+  </CommentsCorrectionsList></MedlineCitation></PubmedArticle>
+</PubmedArticleSet>"""
+
+
+def test_published_preprints_are_spotted():
+    found = preprints.published_version(PUBMED_XML)
+    assert found["42990224"] == [{"pmid": "43999001", "source": "Nat Ecol Evol. 2027 Mar;11(3):400-412"}]
+    assert "42000001" not in found, "only UpdateIn counts, not other notices"
+    assert preprints.published_version("<PubmedArticleSet/>") == {}
+
+
+def test_preprint_rows_are_found_in_every_species():
+    rows = preprints.preprint_rows()
+    assert all(preprints.is_preprint(r) for _, r in rows)
+    assert {s for s, _ in rows} <= set(sync.SPECIES)
+    journals = {r["journal"] for _, r in rows}
+    assert all(j.lower() in preprints.PREPRINT_JOURNALS for j in journals)
+
+
+def test_a_published_row_is_not_called_a_preprint():
+    assert not preprints.is_preprint({"journal": "Nature"})
+    assert preprints.is_preprint({"journal": "bioRxiv"}) and preprints.is_preprint({"journal": "  medRxiv "})
